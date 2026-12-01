@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ray’s Move Score · Simran Jobanputra Kumar</title>
+<meta name="description" content="How Simran designed Ray’s Move Score: one daily number built from Apple Health activity, measured against each user’s own baseline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css?v=110">
+<style>
+/* VOICE: her portfolio, calm and visual; short lines for a reader who skims
+   IDEA: the Move Score itself, its inputs adding up to one number
+   PICTURE: the real activity screen up top, then a live score you can play with
+   COLOUR and TYPE: the site's cream, plum and olive; Instrument Serif and Sans
+   LAYOUT: her case study template, plus a two-part "how it adds up" band */
+.ms-band{margin-top:clamp(56px,8vw,96px);padding:clamp(24px,3.6vw,44px);border-radius:24px;background:var(--paper-2)}
+.ms-band h2,.story h2,.also h2{font:400 clamp(30px,3.6vw,44px)/1.08 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.ms-section{margin-top:clamp(64px,9vw,112px)!important}
+.ms-band>p{margin-top:12px;max-width:40em;color:var(--ink-2)}
+.ms-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(22px,3vw,32px)}
+.ms-card{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 1px 0 var(--line)}
+.ms-kicker{font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);margin:0 0 14px}
+/* flow diagram */
+.flow{display:grid;gap:10px}
+.fl-row{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,10.5em);align-items:center;gap:8px}
+.fl-src{display:flex;flex-wrap:wrap;gap:6px}
+.fl-src span{font-size:13.5px;line-height:1.25;padding:7px 10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);max-width:100%}
+.fl-src b{font-weight:600;color:var(--accent)}
+.fl-arrow{color:var(--muted);text-align:center}
+.fl-pill{padding:10px 12px;border-radius:12px;background:var(--accent-soft,#F3E6EE);color:var(--accent);font-weight:600;font-size:14.5px;line-height:1.25}
+.fl-pill small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.fl-pill.bonus{background:#E3E9C4;color:var(--accent-2)}.fl-pill.bonus2{background:#F1F3E4;color:var(--accent-2)}.fl-pill.special{background:#F3E6EE;color:#8A4D7A}
+.fl-join{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,10.5em);gap:8px;align-items:center;margin-top:4px;padding-top:14px;border-top:1px dashed var(--line)}
+.fl-base{font-size:14px;color:var(--ink-2)}
+.fl-total{padding:14px 16px;border-radius:14px;background:var(--accent);color:#fff}
+.fl-total b{display:block;font:400 30px/1 var(--display)}
+.fl-total span{font-size:13px;opacity:.85}
+.fl-note{margin-top:16px;font-size:14px;color:var(--ink-2)}
+/* calculator */
+.calc-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.calc-presets button{font:500 13.5px/1 var(--body);min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.calc-presets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.calc-presets button:focus-visible,.calc input:focus-visible,.ms-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-out{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.calc-score{font:400 clamp(56px,7vw,76px)/.9 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-label{font-weight:600;font-size:16px;padding-bottom:8px}
+.calc-label small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.calc-bar{position:relative;display:flex;height:14px;margin:16px 0 6px;border-radius:999px;background:var(--paper);overflow:hidden}
+.calc-bar i{display:block;height:100%;transition:width .35s ease}
+.calc-bar .m{background:var(--accent)}.calc-bar .s{background:#86A12A}.calc-bar .o{background:#C3CF8A}.calc-bar .x{background:#A86A97}
+.calc-cap{position:absolute;top:-3px;bottom:-3px;left:60%;width:2px;background:var(--ink);opacity:.55}
+.calc-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.calc-key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.calc{display:grid;gap:12px;margin-top:18px}
+.calc-flag{flex-basis:100%;font:600 12.5px/1 var(--body);color:#8A4D7A;background:#F3E6EE;border-radius:999px;padding:7px 12px;width:max-content;max-width:100%}
+.calc-type{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.calc-type span{margin-right:auto}
+.calc-type button{font:500 13.5px/1 var(--body);min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.calc-type button[aria-checked=true]{background:#86A12A;border-color:#86A12A;color:#fff}
+.calc-type button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.calc output{font-variant-numeric:tabular-nums;font-weight:600}
+.calc input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent);height:28px}
+.calc-src{margin-top:14px;font-size:12.5px;color:var(--muted)}
+/* marathoner */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,96px)}
+.story p{margin-top:14px;color:var(--ink-2);max-width:34em}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vs div{border-radius:16px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.vs small{font:600 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vs b{display:block;font:400 44px/1 var(--display);margin:12px 0 6px}
+.vs .lo b{color:var(--muted)}.vs .hi b{color:var(--accent)}
+.vs span{font-size:13.5px;color:var(--ink-2)}
+.ms-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:600 14.5px/1 var(--body);color:var(--accent);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* tiles and cards inside stages */
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:clamp(22px,3.5vw,40px);border-radius:20px;background:var(--paper-2)}
+.tiles figure{margin:0;width:min(100%,340px)}
+.tiles img{display:block;width:100%;height:auto}
+.tiles .wide img{border-radius:16px;box-shadow:0 14px 30px -18px rgba(36,35,31,.45)}
+.tiles figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-2);text-align:center}
+.tiles .wide{width:min(100%,420px)}
+/* explorations and recovery */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(56px,8vw,96px)}
+.duo h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--display)}
+.duo p{margin-top:10px;color:var(--ink-2)}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);background:#EEF0DD;border-radius:999px;padding:6px 10px;margin-bottom:14px}
+.bubbles{display:grid;gap:10px;margin-top:18px}
+.bubble{max-width:92%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--ink);color:#F5F2EA;font-size:14.5px;line-height:1.45}
+.duo .bubble{color:#F5F2EA;margin:0}
+.also .chip strong{white-space:nowrap}
+.bubble .who{display:block;font-size:12px;color:#E0785F;font-weight:600;margin-bottom:4px}
+.rec{display:grid;gap:12px;margin-top:18px}
+.rec div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.rec i{display:block;height:12px;border-radius:999px;background:var(--accent);width:var(--w)}
+.rec em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rec-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
+/* trust strip */
+.also{margin-top:clamp(56px,8vw,96px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px)}
+.also .chips{max-width:640px}
+.also .phones{padding:clamp(24px,3.5vw,44px) clamp(14px,3vw,36px);gap:24px clamp(14px,3vw,40px)}
+.also .pfig{flex:none;width:clamp(96px,23vw,260px)}
+@media (max-width:600px){.also .phones{gap:16px 8px;padding:20px 10px}.also .pfig{width:calc((100% - 16px)/3)}.also .pfig figcaption{font-size:12px}}
+/* interactive week chart, rebuilt in Ray's style */
+.wk{width:min(100%,440px);margin:0 auto}
+.wk-card{background:#343434;color:#fff;border-radius:28px;padding:18px 22px 14px;box-shadow:0 18px 36px -22px rgba(36,35,31,.55)}
+.wk-status{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--body)}
+.wk-status svg{display:block}
+.wk-top{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:12px;margin-top:22px}
+.wk-title{margin:0;font:700 clamp(18px,2vw,21px)/1.2 var(--body);color:#fff;text-wrap:balance}
+.wk-sub{margin:4px 0 0;font-size:13px;color:#9A9A9A}
+.wk-info{width:32px;height:32px;border-radius:50%;border:2px solid #E0573F;background:none;color:#E0573F;font:700 15px/1 Georgia,serif;cursor:pointer}
+.wk-tip{margin:10px 0 0;font-size:13px;line-height:1.45;color:#D8D4CC;background:#2A2A2A;border-radius:12px;padding:10px 12px}
+.wk-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-top:14px}
+.wk-nav button{height:44px;background:none;border:0;cursor:pointer;color:#E0573F;font:400 22px/1 var(--body)}
+.wk-nav button:disabled{color:#6B6B6B;cursor:default}
+.wk-range{text-align:center;font:700 13px/1 var(--body);letter-spacing:.02em}
+.wk-fig{position:relative;height:200px;margin-top:4px;outline:none}
+.wk-fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wk-fig:focus-visible{outline:2px solid #F2A487;outline-offset:4px;border-radius:8px}
+.wk-hit{cursor:pointer}
+.wk-day{margin-top:14px;background:#fff;color:#1F1F1F;border-radius:18px;box-shadow:0 10px 24px -16px rgba(36,35,31,.5);overflow:hidden}
+.wk-head{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:84px}
+.wk-score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 24px/1 var(--body);background:var(--sb);color:var(--sc)}
+.wk-score i{display:block;width:38px;height:4px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden}
+.wk-score i b{display:block;height:100%;background:var(--bar)}
+.wk-hd{padding:12px 16px}
+.wk-date{font:600 12.5px/1 var(--body);letter-spacing:.02em;color:#A3A3A3}
+.wk-label{margin-top:5px;font:700 20px/1.15 var(--body)}
+.wk-acts{list-style:none;margin:0;padding:6px 16px 12px;display:grid;gap:2px}
+.wk-acts li{display:grid;grid-template-columns:22px minmax(0,auto) minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;font-size:14px}
+.wk-acts svg{display:block;color:#E0573F}
+.wk-acts .nm{font-weight:600}
+.wk-acts .nm em{font-style:normal;font-size:11px;font-weight:700;color:#E0573F;margin-right:4px}
+.wk-acts .dt{color:#8C8C8C;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-note{margin-top:12px;font-size:13.5px;color:var(--ink-2);text-align:center}
+.wk-note small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:420px){.wk-card{padding:16px 16px 12px}}
+/* spacing cleanup: day-card pair and the week chart */
+.tiles.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;align-items:stretch}
+.tiles.pair figure{width:100%;max-width:360px;justify-self:center;display:grid;grid-template-rows:1fr auto;align-items:center}
+.tiles.pair figcaption{margin-top:14px}
+.wk-wrap{container-type:inline-size}
+.wk{width:100%;max-width:820px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wk-card{padding:18px 20px 12px;border-radius:24px}
+.wk-top{margin-top:0}
+.wk-title{font-size:17px}
+.wk-nav{margin-top:6px}
+.wk-nav button{height:36px}
+.wk-fig{height:150px}
+.wk-day{margin-top:0;container-type:inline-size}
+.wk-note{margin-top:12px}
+@container (max-width:640px){.wk{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto}.wk-fig{height:170px}}
+@container (max-width:360px){.wk-acts li{grid-template-columns:22px minmax(0,1fr);row-gap:0;padding:5px 0}.wk-acts .dt{grid-column:2;text-align:left;font-size:13px}}
+@media (max-width:600px){.tiles.pair{grid-template-columns:minmax(0,1fr)}}
+.story .bubble{color:#F5F2EA;margin:0;max-width:100%}
+.impact-label{margin:0 0 10px!important;font:600 12px/1.3 var(--body)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)!important}
+.rec-card{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.rec-card h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--display)}
+.rec-card p{margin-top:10px;color:var(--ink-2)}
+.rec-card .rec{margin-top:0}
+@media (max-width:900px){.rec-card{grid-template-columns:minmax(0,1fr)}}
+/* hero: sand panel from the title down to the stats, like the trust case study; phone sized to fit the panel */
+@media (min-width:821px){
+.op-hero.voice-hero .op-hero-img{container-type:size}
+.op-hero.voice-hero .phone.hero{top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);width:auto;height:min(calc(100cqh - 64px),calc((100cqw - 48px) * 2.165));aspect-ratio:750/1624}
+.op-hero.voice-hero .phone.hero img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:top;border-radius:clamp(24px,2.7vw,39px)}
+}
+@media (max-width:820px){.op-hero.voice-hero .op-hero-img{padding:28px 0}}
+.op-hero .cs-head>*{position:relative;z-index:1}
+.closing{margin-top:clamp(48px,7vw,80px);font:400 clamp(24px,2.6vw,32px)/1.2 var(--display);color:var(--ink);text-wrap:balance}
+@media (max-width:1100px){.ms-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.story,.duo{grid-template-columns:minmax(0,1fr)}}
+.fl-src b,.fl-pill{white-space:nowrap}.fl-pill small{white-space:normal}
+@media (max-width:600px){.fl-row,.fl-join{grid-template-columns:minmax(0,1fr)}.fl-arrow{transform:rotate(90deg);height:14px;line-height:14px}.vs b{font-size:36px}.rec div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+@media (prefers-reduced-motion:reduce){.calc-bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-row">
+<a class="brand" href="https://sjkdesignstudio.com/" aria-label="Simran Jobanputra Kumar, home"><img src="../../assets/headshot.webp" width="40" height="40" alt=""><span><b>Simran Jobanputra Kumar</b><small>Boston, MA</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="https://sjkdesignstudio.com/#work">Work</a><a href="https://sjkdesignstudio.com/explorations.html">AI explorations</a><a href="https://sjkdesignstudio.com/about.html">About</a><a class="connect" href="mailto:simranj2015@gmail.com?subject=Oura%20Movement%20role" target="_blank" rel="noopener">Contact<span aria-hidden="true">→</span></a></nav>
+</div></header>
+<main>
+<div class="wrap op-hero-top"><a class="back" href="https://sjkdesignstudio.com/#work">← All work</a></div>
+<div class="wrap op-hero hero-phone voice-hero"><div class="cs-head">
+<p class="eyebrow accent settle">Ray · Founding designer</p>
+<h1 class="settle d1">Turning a day of movement into one <span class="nw">clear score</span></h1>
+<p class="lede settle d2">Initially, the only health data Ray had was how users’ workouts went. We wanted a more holistic view of their day, including activity outside of Ray. I helped envision the Move Score, which turns Apple Health steps, distance, calories and workouts into one daily number. I also designed how it shows up, to give us better insight into a user’s activity and health on a <span class="nw">given day.</span></p>
+<p class="chips-label settle d3">At a glance</p>
+<div class="chips settle d3"><div class="chip"><strong>5 signals</strong><span>from Apple Health</span></div><div class="chip"><strong>1 to 10</strong><span>one daily score</span></div><div class="chip"><strong>21 days</strong><span>personal baseline</span></div></div>
+</div><div class="op-hero-img"><div class="phone hero"><img src="../../assets/ms-chart.webp" width="750" height="1624" alt="Ray’s activity screen: a 6.3 seven-day average labeled In the groove, a line chart of daily scores, and day cards below" decoding="async"></div></div></div>
+<div class="wrap">
+
+<div class="two-col narrow-cols"><div><h2>The challenge</h2><p>Users move in very different ways. One number had to feel fair to a runner, a lifter and someone who mostly walks, and it had to show what counted <span class="nw">toward it.</span></p></div><div><h2>Approach</h2><p>We tested versions of the score against our own team’s activity and kept adjusting the mix of signals. Then I designed the feed so every day’s score can be opened up to see <span class="nw">what fed it.</span></p></div></div>
+
+<section class="ms-band" aria-labelledby="adds-up">
+<h2 id="adds-up">How the data adds up</h2>
+<p>Each signal is compared with the user’s recent normal, so the same 8,000 steps can be a big day for one user and a quiet one for another. Strength training earns the biggest boost, with special cases for days like a <span class="nw">marathon.</span></p>
+<div class="ms-grid">
+<div class="ms-card">
+<p class="ms-kicker">What feeds the score</p>
+<div class="flow">
+<div class="fl-row"><div class="fl-src"><span>Steps <b>60%</b></span><span>Walk + run distance <b>40%</b></span></div><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-pill">Movement<small>part of daily movement</small></div></div>
+<div class="fl-row"><div class="fl-src"><span>Active calories</span></div><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-pill">Energy<small>part of daily movement</small></div></div>
+<div class="fl-row"><div class="fl-src"><span>Strength workouts</span></div><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-pill bonus">Strength boost<small>the biggest boost</small></div></div>
+<div class="fl-row"><div class="fl-src"><span>Runs, Pilates and other workouts</span></div><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-pill bonus2">Workout boost<small>a smaller boost</small></div></div>
+<div class="fl-row"><div class="fl-src"><span>Days with twice the usual steps or more</span></div><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-pill special">Big step day<small>a special case</small></div></div>
+<div class="fl-join"><p class="fl-base">Movement and Energy are scored against the user’s 21-day baseline and capped, so a workout still moves the score.</p><div class="fl-arrow" aria-hidden="true">→</div><div class="fl-total"><b>Move Score</b><span>daily movement + boosts, 1 to 10</span></div></div>
+</div>
+<p class="fl-note">If a signal is missing, the other one carries daily movement. With no data at all, the day shows a dash instead of a score.</p>
+</div>
+<div class="ms-card" id="calc">
+<p class="ms-kicker">Try it</p>
+<div class="calc-presets" role="group" aria-label="Example days">
+<button type="button" data-p="typical">Typical day</button><button type="button" data-p="strength">Strength session</button><button type="button" data-p="walk">Long walk, no workout</button><button type="button" data-p="marathon">Marathon training day</button><button type="button" data-p="rest">Rest day</button>
+</div>
+<div class="calc-out" aria-live="polite"><span class="calc-score" id="score">4.8</span><span class="calc-label" id="label">On track<small id="desc">Matching their normal activity</small></span><span class="calc-flag" id="flag" hidden>Big step day: special case applied</span></div>
+<div class="calc-bar" aria-hidden="true"><i class="m" id="bm"></i><i class="s" id="bs"></i><i class="o" id="bo"></i><i class="x" id="bx"></i><span class="calc-cap"></span></div>
+<div class="calc-key"><span style="--c:var(--accent)">Daily movement</span><span style="--c:#86A12A">Strength boost</span><span style="--c:#C3CF8A">Workout boost</span><span style="--c:#A86A97">Big step day</span><span>Line marks the 6.0 cap on daily movement</span></div>
+<div class="calc">
+<label for="in-steps">Steps <output id="o-steps"></output><input id="in-steps" type="range" min="0" max="30000" step="500"></label>
+<label for="in-cal">Active calories <output id="o-cal"></output><input id="in-cal" type="range" min="0" max="1400" step="10"></label>
+<div class="calc-type" role="radiogroup" aria-label="Workout type"><span>Workout</span><button type="button" role="radio" data-t="strength">Strength</button><button type="button" role="radio" data-t="other">Run or other</button></div>
+<label for="in-min">Workout minutes <output id="o-min"></output><input id="in-min" type="range" min="0" max="150" step="5"></label>
+</div>
+<p class="calc-src">An illustrative model with simplified point values: lifting earns the biggest boost, and big step days get a special case. It starts from a new user’s baseline of 6,000 steps (about 3 miles) and 350 active calories.</p>
+</div>
+</div>
+</section>
+
+<section class="story" aria-labelledby="runner">
+<div><p class="eyebrow">An iteration that mattered</p><h2 id="runner" style="margin-top:14px">The marathoner problem</h2>
+<p>On a typical day, the score prioritized lifting to encourage strength training. That backfired for a teammate who trains for marathons. He logged 25,000 steps in a day and still got a low score. We kept strength as the priority but added special cases for days with a lot of steps, like a marathon, and for other days when lifting wasn’t <span class="nw">part of it.</span></p>
+<button type="button" class="ms-link" data-p="marathon">Try the marathon day in the model <span aria-hidden="true">↑</span></button></div>
+<div class="vs"><div class="lo"><small>Early version</small><b>Low</b><span>25,000 steps, scored down for no lifting</span></div><div class="hi"><small>With special cases</small><b>High</b><span>big step days and days without lifting get credit too</span></div></div>
+</section>
+
+<p class="cs-section-title ms-section">Designing how it shows up</p>
+<div class="chapters">
+<section class="chapter"><div class="cap"><span class="n">01</span><h3>A day that fills in as you move</h3><p>Today’s card starts as a progress bar and fills in as activity syncs. Opening a finished day shows every source behind its score, from Ray workouts to Pilates and <span class="nw">steps.</span></p></div><div class="stage"><div class="tiles pair"><figure><img src="../../assets/ms-tile-start.webp" width="703" height="208" alt="Thursday so far: a partly filled bar and 5,469 steps, before a score is set" decoding="async"><figcaption>Early in the day</figcaption></figure><figure><img src="../../assets/ms-tile-full.webp" width="702" height="372" alt="A 7.5 day labeled On your game, listing a Ray upper body workout, Pilates, a walk and 5,678 steps" decoding="async"><figcaption>A finished day and what fed into it</figcaption></figure></div></div></section>
+<section class="chapter"><div class="cap"><span class="n">02</span><h3>The week at a glance, with one next step</h3><p>The feed opens on a chart of the 7-day average. Ray adds one line about the week, like suggesting a strength session after a cardio-heavy one. Tapping a point opens <span class="nw">that day.</span></p></div><div class="stage"><div class="tiles wk-wrap"><div class="wk" id="wk">
+<div class="wk-left"><div class="wk-card">
+<div class="wk-top"><div><p class="wk-title" id="wk-title">Good cardio week. Add a strength session to round out your week.</p><p class="wk-sub">7 day avg.</p></div><button type="button" class="wk-info" id="wk-info" aria-expanded="false" aria-controls="wk-tip" aria-label="About this chart">i</button></div>
+<p class="wk-tip" id="wk-tip" hidden>Each point is that day’s Move Score, compared with your own recent activity.</p>
+<div class="wk-nav"><button type="button" id="wk-prev" aria-label="Previous two weeks">‹</button><span class="wk-range" id="wk-range">MAR 12 - MAR 24</span><button type="button" id="wk-next" aria-label="Next two weeks">›</button></div>
+<div class="wk-fig" id="wk-fig" tabindex="0" role="group" aria-label="Daily Move Scores. Use the left and right arrow keys to pick a day."><svg id="wk-svg" aria-hidden="true"></svg></div>
+</div>
+<p class="wk-note">Tap a point to see that day’s activity<small>Sample data</small></p></div>
+<div class="wk-day" id="wk-day" aria-live="polite"></div>
+</div></div></div></section>
+<section class="chapter"><div class="cap"><span class="n">03</span><h3>Fair for every kind of day</h3><p>Each day’s color and label compare it with the user’s own normal, so a 3.3 reads as a lighter day for them. Users without Apple Health still get a score from their Ray workouts, with an invite to connect Apple Health for the <span class="nw">full picture.</span></p></div><div class="stage"><div class="phones"><figure class="pfig"><div class="phone"><img src="../../assets/ms-feed.webp" width="750" height="1624" alt="Day cards: 5.6 Typical day, 3.3 Less active than normal, 7.5 Strong day, then Thursday so far and today’s workout" decoding="async"></div><figcaption>Days scored against the user’s own normal</figcaption></figure><figure class="pfig"><div class="phone"><img src="../../assets/ms-nohealth2.webp" width="750" height="1624" alt="Your activity without Apple Health: completed days scored 5.6 Right on track and 7.5 On your game from Ray workouts alone, under a card asking to connect Apple Health" decoding="async"></div><figcaption>Without Apple Health, Ray workouts still earn a score</figcaption></figure></div></div></section>
+</div>
+
+<section class="story impact" aria-labelledby="impact"><div><p class="eyebrow">The outcome</p><h2 id="impact" style="margin-top:14px">From visibility to plans that adapt</h2><p>What started as giving users visibility into their health metrics became an input for their training. With a fuller view of each day, we could tailor programs more concretely, and Ray could suggest what to do next, like swapping a workout after a long run.</p></div>
+<div><p class="impact-label">How Ray used it</p><div class="bubbles"><p class="bubble"><span class="who">Ray</span>It looks like you went on a long run yesterday. I swapped your workout out for a stretch so you can be ready for tomorrow.</p><p class="bubble"><span class="who">Ray</span>It looks like you have dance tomorrow and have been super active this week. I would suggest making today a rest day so you can be well rested for tomorrow. What do you think?</p></div></div></section>
+<section class="ms-card rec-card" aria-labelledby="ring"><div><span class="tag">Next in the spec</span><h3 id="ring">Adding recovery to the score</h3><p>The spec planned a next version that uses heart rate variability and resting heart rate to lower the day’s target when a user is under-recovered. That link between movement, recovery and readiness is what I’d love to dig into <span class="nw">at Oura.</span></p>
+</div><div><div class="rec" role="img" aria-label="Baseline modifiers: fully recovered 1.0 times, slightly fatigued 0.85 times, under-recovered 0.70 times"><div><span>Fully recovered</span><i style="--w:100%"></i><em>1.0×</em></div><div><span>Slightly fatigued</span><i style="--w:85%"></i><em>0.85×</em></div><div><span>Under-recovered</span><i style="--w:70%"></i><em>0.70×</em></div></div>
+<p class="rec-note">An under-recovered user who hits 70% of their usual activity scores like a full day.</p></div></section>
+
+<section class="also" aria-labelledby="trust"><div><p class="eyebrow">Also at Ray</p><h2 id="trust" style="margin-top:14px">Building trust in an AI trainer</h2><div class="chips"><div class="chip"><strong>30% → 55%</strong><span>of users start a trial with payment upfront</span></div><div class="chip"><strong>20%</strong><span>increase in users staying after week one</span></div></div><a class="ms-link" href="https://sjkdesignstudio.com/work/trust.html">Read the case study <span aria-hidden="true">→</span></a></div>
+<div class="phones"><figure class="pfig"><div class="phone"><img src="../../assets/tr-activity.webp" width="600" height="1304" alt="Onboarding: Here’s what I see lately, a 3.1 activity score with a chart" decoding="async"></div><figcaption>Onboarding reads recent activity</figcaption></figure><figure class="pfig"><div class="phone"><img src="../../assets/tr-plan.webp" width="600" height="1304" alt="A personalized plan summary" decoding="async"></div><figcaption>A plan built around their goals</figcaption></figure><figure class="pfig"><div class="phone"><img src="../../assets/tr-paywall-invite.webp" width="536" height="1158" alt="Paywall timeline with billing dates and a reminder" decoding="async"></div><figcaption>Clear billing dates upfront</figcaption></figure></div></section>
+
+</div>
+</main>
+<footer class="site-foot" id="contact"><div class="wrap">
+<div class="foot-simple">
+<div><p class="label">Get in touch</p><h2 style="margin-top:14px">Let’s work together.</h2></div>
+<nav class="foot-nav" aria-label="Contact">
+<a href="mailto:simranj2015@gmail.com?subject=Oura%20Movement%20role" target="_blank" rel="noopener"><span>simranj2015@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/simran-jobanputra-kumar-83b2b0109/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+<a href="https://sjkdesignstudio.com/resume.pdf" target="_blank" rel="noopener"><span>Resume</span></a>
+</nav>
+</div>
+<div class="fine"><span>Boston, MA</span><span>© 2026 Simran Jobanputra Kumar</span></div>
+</div></footer>
+<script src="../../site.js?v=27"></script>
+<script>
+{
+const pts=[[0,1],[.5,2.5],[.75,3.5],[1,4.5],[1.25,5.5],[1.5,6.5],[2,7.5],[2.5,8]];
+const sub=r=>{if(r>=2.5)return 8;for(let i=1;i<pts.length;i++){const[a,x]=pts[i-1],[b,y]=pts[i];if(r<=b)return x+(r-a)/(b-a)*(y-x)}return 8};
+const CAP=6,STRENGTH=4,OTHER=1.5,BIG=3;
+const guide=[[2.9,'Light day','Minimal activity recorded'],[4.4,'Below average','Less active than a typical day'],[5.4,'On track','Matching their normal activity'],[6.9,'Active day','More active than usual'],[8.4,'Great day','Well above their baseline'],[10,'Exceptional','Big movement plus dedicated effort']];
+const BASE={steps:6000,miles:3,cal:350};
+const presets={typical:[6000,350,10,'other'],strength:[4000,300,45,'strength'],walk:[15000,550,0,'other'],marathon:[25000,1100,120,'other'],rest:[2500,150,0,'other']};
+const $=id=>document.getElementById(id);
+const ins={steps:$('in-steps'),cal:$('in-cal'),min:$('in-min')};
+let type='other';
+const fmt=n=>n.toLocaleString('en-US');
+function score(steps,cal,min,t){
+  const mov=.6*sub(steps/BASE.steps)+.4*sub(steps/2000/BASE.miles);
+  const en=sub(cal/BASE.cal);
+  const base=Math.min(CAP,(mov+en)/2);
+  const st=t==='strength'?STRENGTH*Math.min(min/40,1):0;
+  const ot=t==='other'?OTHER*Math.min(min/60,1):0;
+  const big=BIG*Math.max(0,Math.min((steps/BASE.steps-2)/2,1));
+  return {base,st,ot,big,total:Math.min(10,base+st+ot+big)};
+}
+function render(){
+  const s=+ins.steps.value,c=+ins.cal.value,m=+ins.min.value;
+  const r=score(s,c,m,type),t=Math.round(r.total*10)/10;
+  $('o-steps').textContent=fmt(s);$('o-cal').textContent=fmt(c);$('o-min').textContent=m+' min';
+  $('score').textContent=t.toFixed(1);
+  const g=guide.find(x=>t<=x[0])||guide[guide.length-1];
+  $('label').firstChild.textContent=g[1];$('desc').textContent=g[2];
+  $('flag').hidden=!(r.big>0);
+  let left=10;const seg=(id,v)=>{const w=Math.max(0,Math.min(v,left));left-=w;$(id).style.width=w*10+'%'};
+  seg('bm',r.base);seg('bs',r.st);seg('bo',r.ot);seg('bx',r.big);
+  document.querySelectorAll('.calc-type button').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===type?'true':'false'));
+}
+const clearPresets=()=>document.querySelectorAll('.calc-presets button').forEach(b=>b.setAttribute('aria-pressed','false'));
+function setPreset(k){
+  const p=presets[k];if(!p)return;
+  ins.steps.value=p[0];ins.cal.value=p[1];ins.min.value=p[2];type=p[3];
+  document.querySelectorAll('.calc-presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k?'true':'false'));
+  render();
+}
+Object.values(ins).forEach(i=>i.addEventListener('input',()=>{clearPresets();render()}));
+document.querySelectorAll('.calc-type button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;clearPresets();render()}));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{setPreset(b.dataset.p);if(b.classList.contains('ms-link'))$('calc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}));
+setPreset('typical');
+}
+</script>
+<script>
+{
+const ACT={
+ up:{n:'Upper Body',ray:1,d:'20 mins · 100 cals',ic:'str'},
+ low:{n:'Lower Body & Core',ray:1,d:'35 mins · 180 cals',ic:'str'},
+ full:{n:'Full Body',ray:1,d:'30 mins · 160 cals',ic:'str'},
+ pil:{n:'Pilates',d:'50 mins · 250 cals',ic:'pil'},
+ walk:{n:'Walking',d:'35 mins · 140 cals · 1.6 mi',ic:'walk'},
+ run:{n:'Running',d:'40 mins · 420 cals · 4.1 mi',ic:'run'},
+ str:{n:'Stretching',d:'15 mins · 40 cals',ic:'pil'}
+};
+const RANGES=[
+ {start:[2026,1,27],title:'More walking than usual. Add a strength session.',
+  days:[[3.8,['walk'],6420],[4.5,['up'],5900],[5.1,['walk','str'],9200],[3.2,[],4100],[4.0,['walk'],6800],[4.8,['low'],6150],[5.6,['walk','walk'],12900],[3.9,['walk'],6600],[2.8,[],3300],[4.3,['walk'],7400],[5.0,['full'],6900],[4.4,['walk'],7900],[3.6,['str'],4800]]},
+ {start:[2026,2,12],title:'Good cardio week. Add a strength session to round out your week.',
+  days:[[4.2,['walk'],6120],[4.6,['up'],5480],[5.3,['run'],9860],[4.4,['walk','str'],7210],[3.4,[],4350],[4.1,['low'],5020],[6.0,['run','walk'],14300],[4.4,['pil'],5900],[2.2,[],2810],[3.4,['walk'],6050],[4.9,['run'],10400],[4.6,['walk','str'],8100],[4.2,['walk'],7300]]}
+];
+const ICONS={
+ str:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+ pil:'<circle cx="7" cy="7" r="2.2" fill="currentColor"/><path d="M4 17h16M9 13l4 4M13 11l-4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+ walk:'<circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M12 8l-2 5 3 3v5M10 13l-3 7M12 8l4 4 3 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+ run:'<circle cx="15" cy="4.5" r="2" fill="currentColor"/><path d="M13 8l-4 3 3 3-2 6M12 14l5 2 2 4M13 8l3 3 4-1M9 11l-4 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+ steps:'<ellipse cx="8" cy="8" rx="2.6" ry="4" fill="currentColor"/><ellipse cx="16" cy="12" rx="2.6" ry="4" fill="currentColor"/><circle cx="8" cy="15" r="1.6" fill="currentColor"/><circle cx="16" cy="19" r="1.6" fill="currentColor"/>'
+};
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const band=v=>v>=7?{l:'Strong day',sb:'#E0573F',sc:'#fff',bar:'#fff'}:v>=4.5?{l:'Typical day',sb:'#FCDACC',sc:'#1F1F1F',bar:'#E0573F'}:v>=3?{l:'Kept it light',sb:'#FFF1EC',sc:'#1F1F1F',bar:'#E0573F'}:{l:'Easy day',sb:'#F4F2EE',sc:'#1F1F1F',bar:'#E0573F'};
+const $=id=>document.getElementById(id);
+const fig=$('wk-fig'),svg=$('wk-svg'),card=$('wk-day');
+let r=1,sel=6;
+const dateOf=(rg,i)=>new Date(rg.start[0],rg.start[1],rg.start[2]+i);
+function path(pts){let d='M'+pts[0][0]+','+pts[0][1];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6,c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;d+=` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function draw(){
+ const rg=RANGES[r],W=fig.clientWidth,H=fig.clientHeight,L=28,R=6,T=8,B=26,n=rg.days.length;
+ const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/10);
+ let g='<defs><linearGradient id="wkf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0573F" stop-opacity=".32"/><stop offset="1" stop-color="#E0573F" stop-opacity=".04"/></linearGradient></defs>';
+ for(let v=0;v<=10;v+=2)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#474747"/><text x="0" y="${y(v)+4}" fill="#8A8A8A" font-size="12">${v}</text>`;
+ rg.days.forEach((d,i)=>{if(i%2===0){g+=`<text x="${x(i)}" y="${H-4}" fill="#8A8A8A" font-size="12" text-anchor="middle">${dateOf(rg,i).getDate()}</text>`}});
+ const pts=rg.days.map((d,i)=>[x(i),y(d[0])]),line=path(pts);
+ g+=`<path d="${line} L${x(n-1)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#wkf)"/><path d="${line}" fill="none" stroke="#E0573F" stroke-width="2.5"/>`;
+ g+=`<line x1="${x(sel)}" x2="${x(sel)}" y1="${y(10)}" y2="${y(0)}" stroke="#F2A487" stroke-dasharray="3 4" opacity=".7"/>`;
+ pts.forEach((p,i)=>{g+=i===sel?`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#E0573F" stroke-width="3"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#F2A487"/>`});
+ const sw=(W-L-R)/(n-1);
+ pts.forEach((p,i)=>{const x0=Math.max(0,p[0]-sw/2),x1=Math.min(W,p[0]+sw/2);g+=`<rect class="wk-hit" data-i="${i}" x="${x0}" y="0" width="${x1-x0}" height="${H}" fill="transparent"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+function show(){
+ const rg=RANGES[r],d=rg.days[sel],dt=dateOf(rg,sel),b=band(d[0]);
+ const acts=d[1].map(k=>ACT[k]);
+ let rows=acts.map(a=>`<li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${ICONS[a.ic]}</svg><span class="nm">${a.ray?'<em>RAY</em>':''}${a.n}</span><span class="dt">${a.d}</span></li>`).join('');
+ rows+=`<li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${ICONS.steps}</svg><span class="nm">Steps</span><span class="dt">${d[2].toLocaleString('en-US')} steps</span></li>`;
+ card.innerHTML=`<div class="wk-head"><div class="wk-score" style="--sb:${b.sb};--sc:${b.sc};--bar:${b.bar}">${d[0].toFixed(1)}<i><b style="width:${d[0]*10}%"></b></i></div><div class="wk-hd"><div class="wk-date">${DOW[dt.getDay()]}, ${MON[dt.getMonth()]} ${dt.getDate()}</div><div class="wk-label">${b.l}</div></div></div><ul class="wk-acts">${rows}</ul>`;
+}
+function setRange(k){
+ r=k;const rg=RANGES[r],a=dateOf(rg,0),z=dateOf(rg,rg.days.length-1);
+ $('wk-range').textContent=`${MON[a.getMonth()]} ${a.getDate()} - ${MON[z.getMonth()]} ${z.getDate()}`;
+ $('wk-title').textContent=rg.title;$('wk-prev').disabled=r===0;$('wk-next').disabled=r===RANGES.length-1;
+ sel=rg.days.reduce((m,d,i,a)=>d[0]>a[m][0]?i:m,0);draw();show();
+}
+function pick(i){sel=Math.max(0,Math.min(RANGES[r].days.length-1,i));draw();show()}
+fig.addEventListener('click',e=>{const t=e.target.closest('.wk-hit');if(t)pick(+t.dataset.i)});
+fig.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();pick(sel-1)}else if(e.key==='ArrowRight'){e.preventDefault();pick(sel+1)}});
+$('wk-prev').addEventListener('click',()=>setRange(r-1));$('wk-next').addEventListener('click',()=>setRange(r+1));
+$('wk-info').addEventListener('click',e=>{const t=$('wk-tip'),o=t.hidden;t.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o))});
+const wkRO=new ResizeObserver(draw);wkRO.observe(fig);
+setRange(1);
+}
+</script>
+</body>
+</html>
