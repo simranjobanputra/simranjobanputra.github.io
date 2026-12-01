@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing a 0-to-1 bet at Hopper · Simran Jobanputra Kumar</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How Simran tested a 0-to-1 video shopping feed at Hopper: hypothesis, scrappy tests, what was kept and killed, and a 7% lift in conversion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="../../favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="../../site.css?v=110">
+<style>
+.hyp{margin:0;padding:clamp(22px,3vw,36px) clamp(22px,3vw,40px);border-left:4px solid var(--accent);background:var(--card);border-radius:0 18px 18px 0;font:400 clamp(24px,2.6vw,34px)/1.25 var(--display);color:var(--ink);letter-spacing:-.005em;max-width:30em}
+.hyp b{font-weight:400;color:var(--accent)}
+.bets{display:grid;gap:18px}
+.bet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(20px,2.6vw,34px);background:var(--card);border:1px solid var(--line);border-radius:20px}
+.bet-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bet-n{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tag{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.tag.kept{background:var(--pop-soft);color:var(--accent-2)}
+.tag.killed{background:#F6DCD7;color:#9A2E1F}
+.tag.aside{background:var(--slot);color:var(--ink-2)}
+.tag.changed{background:var(--accent-soft);color:var(--accent)}
+.bet h3{font:400 clamp(24px,2.4vw,32px)/1.15 var(--display);color:var(--ink);margin:0 0 16px}
+.bet dl{display:grid;gap:12px;margin:0}
+.bet dt{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:5px}
+.bet dd{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.bet dd strong{color:var(--ink);font-weight:600}
+.bet-img{display:grid;gap:10px;align-items:center}
+.bet-img img{width:100%;height:auto;border-radius:12px;display:block}
+.bet-img.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bet-img.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bet-img figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.bet-img.narrow img{max-width:340px;margin-inline:auto}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lessons>div{padding:clamp(18px,2.2vw,26px);border-radius:16px;background:var(--paper-2)}
+.lessons b{display:block;font:400 24px/1.2 var(--display);color:var(--ink);margin-bottom:8px}
+.lessons span{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.bets-reel .reel-track{gap:20px;padding:4px 0 8px;align-items:stretch}
+.bets-reel .reel-card{flex:0 0 min(1000px,92%)}
+.bet{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.bet.stack{grid-template-columns:1fr;align-content:start}
+.bet.stack dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bet.stack .bet-img img{max-height:460px;object-fit:contain;background:transparent}
+.bet.stack .bet-img.two img{max-height:420px}
+@media (max-width:820px){.bet{grid-template-columns:1fr}.bet.stack dl{grid-template-columns:1fr}.lessons{grid-template-columns:1fr}.bets-reel .reel-card{flex-basis:88%}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-row">
+<a class="brand" href="../../index.html" aria-label="Simran Jobanputra Kumar, home"><img src="../../assets/headshot.webp" width="40" height="40" alt=""><span><b>Simran Jobanputra Kumar</b><small>Boston, MA</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../about.html">About</a><a class="connect" href="mailto:simranj2015@gmail.com?subject=Hinge%20Futures" target="_blank" rel="noopener">Contact<span aria-hidden="true">→</span></a></nav>
+</div></header>
+<main>
+<div class="wrap op-hero-top"><a class="back" href="../../index.html#work">← All work</a></div>
+<div class="wrap op-hero hero-phone arch"><div class="cs-head"><p class="eyebrow accent settle">Hopper · Lead product designer · 0-to-1 experiment</p><h1 class="settle d1">Would travelers book from a video feed?</h1><p class="lede settle d2">Travelers find trip ideas on TikTok and Instagram, then leave to book somewhere else. I led design on a bet to close that gap: a feed of real traveler videos where you can book the hotel right from the video. We tested each assumption as cheaply as we could, kept what the evidence supported, and <span class="nw">dropped what it didn’t.</span></p><p class="chips-label settle d3">Results</p><div class="chips settle d3"><div class="chip"><strong>7%</strong><span>increase in conversion</span></div><div class="chip"><strong>14%</strong><span>increase in app liquidity</span></div><div class="chip"><strong>900+</strong><span>uploads in the first test, about 18% of users</span></div></div></div><div class="op-hero-img"><div class="hero-dev"><img src="../../assets/hopper-video-hero.webp?v=3" width="724" height="1496" alt="The video feed on an iPhone, showing the Las Vegas Strip with a hotel price and Add to cart" decoding="async" class="shot"></div></div></div>
+<div class="wrap op">
+
+<section class="op-sec"><div class="op-text"><p class="op-label">The hypothesis</p><h2 class="op-h">Start with what people already do</h2></div>
+<p class="hyp">If we bring travel inspiration into Hopper through <b>authentic videos from real travelers</b>, people will discover trips and book them <b>without leaving the app</b>.</p>
+<div class="opp-stats"><div><small>Behavior</small><b>1200%</b><span>more shares for social video than text and images combined</span></div><div><small>Users</small><b>63%</b><span>of Hopper users are flexible on where they go</span></div><div><small>Users</small><b>51%</b><span>are flexible on when they go</span></div><div><small>Business</small><b>7%</b><span>of the world’s travelers used Hopper, so growth meant reaching new users</span></div></div></section>
+
+<section class="op-sec"><div class="op-text"><p class="op-label">The bets</p><h2 class="op-h">What we kept, killed and changed</h2><div class="op-body"><p>Every assumption got the <strong>cheapest test that could answer it</strong>, using real behavior wherever we could instead of what people said they’d do.</p></div></div>
+<div class="bets-reel" data-reel><div class="reel-track" tabindex="0" aria-label="Bets, swipe or use the arrows">
+
+<article class="bet reel-card"><div><div class="bet-top"><span class="bet-n">Bet 1 / 4</span><span class="tag kept">Kept</span></div><h3>Travelers will make videos for us</h3><dl><div><dt>Test</dt><dd>Before building anything in the app, I built a <strong>scrappy upload website</strong> and promoted it on the Hopper home screen and in texts and emails after booking, before check-in and after check-out.</dd></div><div><dt>Evidence</dt><dd><strong>900+ uploads</strong>, about 18% of users in the test.</dd></div><div><dt>Decision</dt><dd>Demand was real, so the feed was worth building in the app.</dd></div></dl></div><figure class="bet-img"><img src="../../assets/hv-discovery.webp?v=3" width="1300" height="995" alt="In-app entry points, email and text checkpoints, and the upload website on desktop and mobile" decoding="async"></figure></article>
+
+<article class="bet reel-card"><div><div class="bet-top"><span class="bet-n">Bet 2 / 4</span><span class="tag killed">Killed</span></div><h3>A “creator program” will get people uploading</h3><dl><div><dt>Test</dt><dd>Testing with <strong>20+ participants</strong>.</dd></div><div><dt>Evidence</dt><dd>The creator framing made people feel they needed <strong>super professional videos</strong> to be part of the feed, so regular travelers held back.</dd></div><div><dt>Decision</dt><dd>We dropped it and spoke to the <strong>average traveler</strong> instead, which led to more authentic videos (and more of them). Upload tips now nudge reviews toward <strong>price and location</strong>, what Hopper users care about most.</dd></div></dl></div><figure class="bet-img narrow"><img src="../../assets/hopper-video-upload.webp?v=3" width="746" height="1206" alt="Before: a creator sign-up form. After: a simple video upload form with tips" decoding="async"></figure></article>
+
+<article class="bet reel-card stack"><div><div class="bet-top"><span class="bet-n">Bet 3 / 4</span><span class="tag aside">Set aside</span></div><h3>Flip’s cash rewards will carry over to travel</h3><dl><div><dt>Test</dt><dd>We used <a href="https://flip.shop/" target="_blank" rel="noopener">Flip</a>, a video shopping app that grew 500% in 2022, as a playbook to fast-track the MVP, and mapped its flows against ours.</dd></div><div><dt>Evidence</dt><dd>Small cash rewards make sense for <strong>$20 makeup</strong>, but they don’t move the needle on a <strong>$250-a-night hotel</strong>.</dd></div><div><dt>Decision</dt><dd>We tabled the money counter and kept the parts of the playbook that fit travel.</dd></div></dl></div><div class="bet-img two"><figure><img src="../../assets/hv-hopper-map.webp?v=3" width="700" height="657" alt="Flow map of the proposed Hopper video feed MVP" decoding="async"><figcaption>Hopper MVP</figcaption></figure><figure><img src="../../assets/hv-flip-map.webp?v=3" width="700" height="700" alt="Flow map of the equivalent flows in the Flip app" decoding="async"><figcaption>Flip</figcaption></figure></div></article>
+
+<article class="bet reel-card stack"><div><div class="bet-top"><span class="bet-n">Bet 4 / 4</span><span class="tag changed">Changed</span></div><h3>The MVP is ready to launch</h3><dl><div><dt>Test</dt><dd>Remote usability testing before launch.</dd></div><div><dt>Evidence</dt><dd>Three gaps: uploading several videos at once, a clear way in and out of the feed, and where the cart sat.</dd></div><div><dt>Decision</dt><dd>We fixed all three before launch. The new <strong>bottom navigation alone lifted conversion 6.5%</strong>.</dd></div></dl></div><div class="bet-img three"><img src="../../assets/hv-upload-flow.webp?v=3" width="1080" height="1184" alt="Flow for filling out the form and uploading multiple videos" decoding="async"><img src="../../assets/hv-bottom-nav.webp?v=3" width="900" height="1035" alt="Bottom navigation added so users can get back into the video feed" decoding="async"><img src="../../assets/hv-cart.webp?v=3" width="1150" height="1164" alt="Changing the location of the add to cart icon and animation" decoding="async"></div></article>
+
+</div><div class="reel-nav"><button type="button" class="reel-btn" data-dir="-1" aria-label="Previous bet">←</button><button type="button" class="reel-btn" data-dir="1" aria-label="Next bet">→</button></div></div></section>
+
+<section class="op-sec op-band op-features vf-design" id="final-design" style="--band:#21232F"><div class="op-text"><p class="op-label">What shipped</p><h2 class="op-h">The MVP</h2></div><div class="kf vf-kf" data-kf><div class="kf-row"><figure class="kf-col on" data-i="0"><div class="kf-ph"><div class="vclip"><video muted loop playsinline preload="metadata" width="480" height="980" poster="../../assets/hv-scroll-poster.webp?v=1" aria-label="Swiping between Las Vegas hotel videos in the feed"><source src="../../assets/hv-scroll.mp4?v=1" type="video/mp4"></video></div></div><figcaption><b>Scroll between videos</b><span>Smooth navigation through travel inspiration.</span></figcaption></figure><figure class="kf-col" data-i="1"><div class="kf-ph"><div class="vclip"><video muted loop playsinline preload="metadata" width="480" height="980" poster="../../assets/hv-cart-poster.webp?v=1" aria-label="Tapping Add to cart on a hotel video and the cart count updating"><source src="../../assets/hv-cart.mp4?v=1" type="video/mp4"></video></div></div><figcaption><b>Add to cart</b><span>Book a hotel directly from the video.</span></figcaption></figure><figure class="kf-col" data-i="2"><div class="kf-ph"><div class="vclip"><video muted loop playsinline preload="metadata" width="480" height="980" poster="../../assets/hv-nav-poster.webp?v=1" aria-label="Moving from the feed to Shop and Create with the bottom navigation, then back to the feed"><source src="../../assets/hv-nav.mp4?v=1" type="video/mp4"></video></div></div><figcaption><b>Bottom navigation</b><span>A clear way in and out of the feed lifted conversion <strong>6.5%</strong>.</span></figcaption></figure></div></div></section>
+
+<section class="op-sec"><div class="op-text"><p class="op-label">What I took away</p><h2 class="op-h">How I run a bet</h2></div>
+<div class="lessons"><div><b>Test the riskiest assumption first</b><span>The upload site cost almost nothing to build and answered the biggest question before we touched the app.</span></div><div><b>Watch what people do</b><span>900+ real uploads told us more than any survey about whether travelers would create.</span></div><div><b>Be quick to kill</b><span>Dropping the creator framing and the cash rewards made the product simpler and the videos more authentic.</span></div></div></section>
+
+<p class="op-outro">There’s more to this project that I can walk through during a live interview.</p>
+</div>
+</main>
+<footer class="site-foot" id="contact"><div class="wrap">
+<div class="foot-simple">
+<div><p class="label">Get in touch</p><h2 style="margin-top:14px">Let’s work together.</h2></div>
+<nav class="foot-nav" aria-label="Contact">
+<a href="mailto:simranj2015@gmail.com?subject=Hinge%20Futures" target="_blank" rel="noopener"><span>simranj2015@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/simran-jobanputra-kumar-83b2b0109/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+<a href="../../resume.pdf?v=4" download="Simran-Jobanputra-Kumar-Resume.pdf"><span>Resume</span></a>
+</nav>
+</div>
+<div class="fine"><span>Boston, MA</span><span>© 2026 Simran Jobanputra Kumar</span></div>
+</div></footer>
+<script src="../../site.js?v=27"></script>
+</body>
+</html>
