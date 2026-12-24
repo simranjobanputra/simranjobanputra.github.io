@@ -77,6 +77,34 @@ nav {
 .links a:hover { color: var(--deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 nav .btn { min-height: 46px; padding: 8px 22px; font-size: 16px; }
 .menu { display: none; }
+nav > .links { margin-left: auto; margin-right: auto; }
+.bag { position: relative; display: none; flex: none; place-items: center; width: 46px; height: 46px; margin-right: -10px; border: 0; border-radius: 50%; background: none; color: var(--deep); cursor: pointer; }
+.bag:hover { background: #F3E1D0; }
+.bag.has, body:is([data-page="tutorials"], [data-page="dance"]) .bag { display: grid; }
+.bag b { position: absolute; right: 4px; top: 3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--deep); color: #fff; font-size: 13px; line-height: 20px; text-align: center; }
+
+/* ── Cart panel ── */
+.cart { position: fixed; inset: 0 0 0 auto; width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--peach); color: var(--ink); }
+.cart[open] { display: flex; flex-direction: column; animation: slide .25s ease-out; }
+@keyframes slide { from { transform: translateX(100%); } }
+.cart::backdrop { background: rgba(34,34,34,.5); }
+.cart :focus-visible { outline-color: var(--maroon); }
+.cart header { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px 14px; }
+.cart h2 { font-size: 34px; color: var(--deep); outline: 0; }
+.cart header button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 50%; background: none; color: var(--deep); cursor: pointer; }
+.cart header button:hover { background: #F3E1D0; }
+.cart ul { flex: 1; overflow-y: auto; margin: 0; padding: 0 28px; list-style: none; }
+.cart li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 2px 16px; align-items: start; padding: 18px 0; border-top: 1px solid rgba(102,57,62,.22); }
+.cart li img { grid-row: span 3; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; }
+.cart li a { font-weight: 600; font-size: 18px; line-height: 1.25; color: var(--ink); text-decoration: none; } .cart li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cart li b { font-weight: 600; font-size: 18px; line-height: 1.25; }
+.cart li span { grid-column: 2; color: var(--gray); font-size: 16px; }
+.cart li button { grid-column: 2; justify-self: start; padding: 6px 0; border: 0; background: none; color: var(--deep); font: 500 15px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cart .sum { padding: 20px 28px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(102,57,62,.22); }
+.cart .sum div { display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 600; font-size: 20px; }
+.cart .btn { width: 100%; min-height: 58px; font-size: 19px; }
+.cart .sum p { margin: 14px 0 0; font-size: 16px; text-align: center; } .cart .sum p:empty { display: none; }
+.cart .none { flex: 1; padding: 6px 28px; } .cart .none p { margin: 0 0 22px; font-size: 18px; }
 
 /* ── Photos: always carry the 24% brand tint ── */
 .photo { position: relative; overflow: hidden; background: center/cover no-repeat; }
@@ -329,7 +357,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
 
 @media (max-width: 1100px) { .stats .wrap { gap: 20px 18px; } .stats .wrap > div { gap: 12px; } .stats p { font-size: 16px; } }
 @media (max-width: 960px) {
-  .links, nav > .btn { display: none; }
+  .links, nav > .btn { display: none; } .bag { margin: 0 -12px 0 auto; }
   .menu { display: block; position: relative; }
   .menu summary { list-style: none; cursor: pointer; padding: 11px 20px; border-radius: 64px; background: var(--deep); color: #fff; font-weight: 600; line-height: 1.4; }
   .menu summary::-webkit-details-marker { display: none; }
@@ -369,7 +397,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
   .pinch .btn, .pack .btn { width: 100%; }
   .foot > :first-child, .foot > :last-child { grid-column: 1/-1; }
 }
-@media (max-width: 380px) { .stats p { font-size: 13px; } .stats .big { font-size: 28px; } .stats .inf { font-size: 40px; } }
+@media (max-width: 380px) { nav { gap: 12px; } .menu { flex: none; } .logo { gap: 8px; } .logo .mark { height: 38px; } .logo .word { height: 15px; } .stats p { font-size: 13px; } .stats .big { font-size: 28px; } .stats .inf { font-size: 40px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -397,6 +425,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
     <a href="#packages">Packages &amp; Pricing</a>
     <a href="#about">About Us</a>
   </div>
+  <button type="button" class="bag" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b hidden></b></button>
   <a href="https://calendly.com/desi2step/intro-call-with-desi2step" target="_blank" rel="noopener" class="btn solid">Schedule a Call</a>
   <details class="menu">
     <summary>Menu</summary>
@@ -408,6 +437,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
     </div>
   </details>
 </nav>
+<dialog class="cart" aria-labelledby="cart-title"></dialog>
 
 <main id="top">
 <!-- ═════════ HERO ═════════ -->
@@ -860,6 +890,43 @@ const addVideo = (box, id, label, playNow) => {
   if (LIVE) box.querySelector('.play').onclick = () => { box.classList.add('on'); box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${label}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
   if (LIVE && playNow) box.querySelector('.play').click();
 };
+// Cart. Each item is "product slug:option" and stays in this browser until it is removed.
+const CART = (() => {
+  // Payment goes here. It gets the items [{ title, version, price }] and the total. Until it is connected, the button says so.
+  const checkout = (items, total, say) => say('Payment isn\u2019t connected on this test site yet.');
+  const NAME = { q: 'Quick Learner', f: 'Full Tutorial' }, box = document.querySelector('.cart'), bag = document.querySelector('.bag');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const find = key => { const [slug, o] = key.split(':'), t = TUTORIALS.find(t => t.slug === slug); return t && NAME[o] && t.opts.includes(o) && { key, slug, title: t.title, version: NAME[o], price: PRICE[o] }; };
+  const read = () => { try { return [JSON.parse(localStorage.getItem('d2s-cart'))].flat().filter(k => typeof k === 'string' && find(k)); } catch { return []; } };
+  let keys = read();
+  const items = () => keys.map(find), sum = () => items().reduce((n, i) => n + i.price, 0);
+  const cart = {
+    changed() {}, // set by the open dance page
+    has: key => keys.includes(key),
+    add(key) { if (!keys.includes(key)) save([...keys, key]); },
+    open() { draw(); if (!box.open) { box.showModal(); box.querySelector('h2').focus(); } },
+  };
+  const save = next => { keys = next; try { localStorage.setItem('d2s-cart', JSON.stringify(keys)); } catch {} draw(); cart.changed(); };
+  const draw = () => {
+    const n = keys.length, b = bag.querySelector('b');
+    bag.classList.toggle('has', n > 0); bag.setAttribute('aria-label', n ? `Cart, ${n} ${n > 1 ? 'items' : 'item'}` : 'Cart, empty');
+    b.hidden = !n; b.textContent = n;
+    box.innerHTML = `<header><h2 id="cart-title" tabindex="-1">Your cart</h2><button type="button" data-close aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></header>` + (n
+      ? `<ul>${items().map(i => `<li><img src="media/shop/${i.slug}.jpg" alt=""><a href="#dance-${i.slug}" data-close>${esc(i.title)}</a><b>$${i.price}</b><span>${i.version}</span><button type="button" data-drop="${i.key}" aria-label="Remove ${esc(i.title)}, ${i.version}">Remove</button></li>`).join('')}</ul>
+      <div class="sum"><div><span>Total</span><span>$${sum()}</span></div><button type="button" class="btn solid" data-pay>Checkout</button><p role="status"></p></div>`
+      : `<div class="none"><p>Your cart is empty.</p><a class="btn solid" href="#tutorials" data-close>Browse the tutorial shop</a></div>`);
+  };
+  box.addEventListener('click', e => {
+    if (e.target === box && e.clientX < box.getBoundingClientRect().left || e.target.closest('[data-close]')) return box.close();
+    const drop = e.target.closest('[data-drop]');
+    if (drop) { save(keys.filter(k => k !== drop.dataset.drop)); box.querySelector('h2').focus(); }
+    if (e.target.closest('[data-pay]')) checkout(items(), sum(), text => { box.querySelector('.sum p').textContent = text; });
+  });
+  bag.onclick = cart.open;
+  addEventListener('storage', e => { if (e.key === 'd2s-cart') { keys = read(); draw(); cart.changed(); } }); // changed in another tab
+  draw();
+  return cart;
+})();
 let showDance;
 {
   const GROUP = { F: 'Traditional First Dance', U: "Upbeat Couple's Dance", B: 'Bridesmaids', M: 'Groomsmen', G: 'Group (Co-Ed)', Y: 'Family', A: 'Aunties', N: 'Uncles', S: 'Mother Son', D: 'Father Daughter' };
@@ -929,7 +996,7 @@ let showDance;
   groups.forEach(f => f.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(f, b.dataset.k); draw(); }));
   $('#clear').addEventListener('click', () => { groups.forEach(f => press(f, '')); draw(); $('#filter').focus(); });
   $('.more button').addEventListener('click', () => { const n = cells.filter(c => !c.hidden).length; all = true; draw(); cells.filter(c => !c.hidden)[n]?.querySelector('a').focus({ preventScroll: true }); });
-  // One dance: clip, options and price. Buying still happens on desi2step.co.
+  // One dance: clip, options, price and the add to cart button
   showDance = t => {
     const main = t.groups[0], more = TUTORIALS.filter(o => o !== t && o.groups.includes(main)), at = more.findIndex(o => o.slug > t.slug);
     const also = [...more.slice(Math.max(at, 0)), ...more].filter((o, i, a) => a.indexOf(o) === i).slice(0, 3);
@@ -937,7 +1004,7 @@ let showDance;
       <div class="dance"><div class="screen"></div>
       <div class="info"><h2>${esc(t.title)}</h2><div class="tags">${tags(t, 9)}</div><p class="lead">${esc(t.about || `${t.type} choreography.`)}</p>
         <div class="pick">${t.opts.length > 1 ? `<label for="version">Tutorial type</label><div class="sel"><select id="version" aria-describedby="version-about">${[...t.opts].map(o => `<option value="${o}">${OPT[o]}, $${PRICE[o]}</option>`).join('')}</select><svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M2 2l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : `<div class="only">${OPT[t.opts]}, $${PRICE[t.opts]}</div>`}<p id="version-about" aria-live="polite"></p></div>
-        <a class="btn solid" href="https://desi2step.co/product/${t.slug}" target="_blank" rel="noopener"></a>
+        <button type="button" class="btn solid"></button>
         <p class="own">Want modifications? Email <a href="mailto:desi2step@gmail.com?subject=${encodeURIComponent('Modifications to ' + t.title)}">desi2step@gmail.com</a></p></div>
       <div class="gets"><h3>What you'll get</h3><ul><li>The routine explained in smaller, easy to follow sections</li><li>Precise counting of each section and the entire choreography</li><li>The mix to practice and perform with</li><li>Possibility for feedback and tips from our choreographers</li></ul></div></div>
       ${also.length ? `<div class="also"><h3>You might also like</h3><ul class="tuts">${also.map(card).join('')}</ul></div>` : ''}`;
@@ -950,7 +1017,10 @@ let showDance;
       box.innerHTML = `${STILL.includes(t.slug) || CALM ? `<img src="media/shop/${t.slug}.jpg" alt="${esc(t.title)} choreography">` : `<video src="media/shop/${t.slug}.mp4" poster="media/shop/${t.slug}.jpg" muted loop autoplay playsinline aria-label="${esc(t.title)} preview, no sound"></video>`}`;
       if (id) addVideo(box, id, `${OPT[own ? 'q' : 'f'].replace(/ ./, c => c.toLowerCase())} sneak peek`, playing);
     };
-    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').textContent = HOW[o]; $('.dance .btn').textContent = `Get the ${OPT[o].toLowerCase()}, $${PRICE[o]}`; };
+    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').textContent = HOW[o]; 
+      const b = $('.dance .btn'), key = t.slug + ':' + o, sync = () => b.textContent = CART.has(key) ? 'In your cart, view cart' : `Add to cart, $${PRICE[o]}`;
+      sync(); CART.changed = () => b.isConnected && sync(); b.onclick = () => { CART.add(key); CART.open(); };
+    };
     $('.pick').onchange = buy; buy(); wire($('.also') || document.createElement('i'));
   };
   draw();
