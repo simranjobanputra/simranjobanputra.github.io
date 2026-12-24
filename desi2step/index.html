@@ -78,9 +78,8 @@ nav {
 nav .btn { min-height: 46px; padding: 8px 22px; font-size: 16px; }
 .menu { display: none; }
 nav > .links { margin-left: auto; margin-right: auto; }
-.bag { position: relative; display: none; flex: none; place-items: center; width: 46px; height: 46px; margin-right: -10px; border: 0; border-radius: 50%; background: none; color: var(--deep); cursor: pointer; }
+.bag { position: relative; display: grid; flex: none; place-items: center; width: 46px; height: 46px; margin: 0 -11px 0 -8px; border: 0; border-radius: 50%; background: none; color: var(--deep); cursor: pointer; }
 .bag:hover { background: #F3E1D0; }
-.bag.has, body:is([data-page="tutorials"], [data-page="dance"]) .bag { display: grid; }
 .bag b { position: absolute; right: 4px; top: 3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--deep); color: #fff; font-size: 13px; line-height: 20px; text-align: center; }
 
 /* ── Cart panel ── */
@@ -263,13 +262,20 @@ body[data-page="tutorials"] .shop, body[data-page="packages"] .pricing, body[dat
 .product h2 { font-size: clamp(40px, 4.8vw, 66px); overflow-wrap: break-word; }
 .dance .tags { margin: 18px 0; } .dance .tags span { font-size: 15px; padding: 5px 13px; }
 .lead { font-size: 20px; line-height: 1.45; }
-.pick { margin: 26px 0 16px; } .pick label, .pick .only { display: block; margin-bottom: 8px; font-weight: 600; } .pick .only { font-size: 20px; }
+.pick { position: relative; margin: 22px 0 16px; } .pick .kind { display: flex; align-items: center; font-weight: 600; } .pick .only { margin-bottom: 8px; font-weight: 600; font-size: 20px; }
+.kind button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -4px; padding: 0; border: 0; border-radius: 50%; outline-offset: -5px; background: none; color: var(--deep); cursor: pointer; } .kind button:hover { color: var(--maroon); }
+.tip { position: absolute; z-index: 5; left: 0; right: 0; top: 44px; padding: 8px 22px; border-radius: 16px; background: var(--maroon); color: #fff; }
+.tip div { padding: 16px 0; } .tip div + div { border-top: 1px solid rgba(255,255,255,.25); }
+.tip strong { display: flex; justify-content: space-between; gap: 12px; font-size: 18px; }
 .sel { position: relative; } .sel svg { position: absolute; right: 22px; top: 50%; margin-top: -5px; color: var(--deep); pointer-events: none; }
 .pick select { width: 100%; min-height: 58px; padding: 8px 52px 8px 20px; border: 2px solid var(--deep); border-radius: 16px; background: var(--peach); color: var(--ink); font: 600 18px var(--body); appearance: none; cursor: pointer; }
-.pick p { margin-top: 10px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.pick p { margin-top: 10px; font-size: 17px; line-height: 1.45; color: var(--ink); } .pick .tip p { margin-top: 4px; color: #fff; }
 .dance .btn.solid { width: 100%; min-height: 58px; font-size: 19px; }
-.gets { margin-top: 4px; } .gets h3, .also h3 { font: 900 30px/1 var(--display); text-transform: uppercase; color: var(--deep); }
-.gets ul { list-style: none; margin-top: 10px; } .gets li { padding: 12px 0; border-bottom: 1px solid rgba(102,57,62,.22); line-height: 1.4; }
+.also h3 { font: 900 30px/1 var(--display); text-transform: uppercase; color: var(--deep); }
+.gets { list-style: none; margin: 14px 0 22px; padding: 0; }
+.gets li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 9px 0; line-height: 1.4; }
+.gets svg { margin-top: 3px; color: var(--deep); } .gets .full { font-weight: 600; } .gets .full small { display: block; font-size: 16px; font-weight: 400; }
+.gets .off { font-weight: 400; color: var(--gray); } .gets .off svg { color: var(--gray); }
 .own { margin-top: 24px; } .own a { font-weight: 600; color: var(--deep); text-underline-offset: 4px; }
 .also { margin-top: clamp(64px, 8vw, 100px); } .also h3 { font-size: clamp(32px, 3.4vw, 44px); margin-bottom: 24px; }
 
@@ -357,7 +363,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
 
 @media (max-width: 1100px) { .stats .wrap { gap: 20px 18px; } .stats .wrap > div { gap: 12px; } .stats p { font-size: 16px; } }
 @media (max-width: 960px) {
-  .links, nav > .btn { display: none; } .bag { margin: 0 -12px 0 auto; }
+  .links, nav > .btn { display: none; } .menu { margin-left: auto; } .bag { margin-left: -14px; }
   .menu { display: block; position: relative; }
   .menu summary { list-style: none; cursor: pointer; padding: 11px 20px; border-radius: 64px; background: var(--deep); color: #fff; font-weight: 600; line-height: 1.4; }
   .menu summary::-webkit-details-marker { display: none; }
@@ -397,7 +403,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
   .pinch .btn, .pack .btn { width: 100%; }
   .foot > :first-child, .foot > :last-child { grid-column: 1/-1; }
 }
-@media (max-width: 380px) { nav { gap: 12px; } .menu { flex: none; } .logo { gap: 8px; } .logo .mark { height: 38px; } .logo .word { height: 15px; } .stats p { font-size: 13px; } .stats .big { font-size: 28px; } .stats .inf { font-size: 40px; } }
+@media (max-width: 380px) { nav { gap: 12px; } .bag { margin-left: -8px; } .menu { flex: none; } .logo { gap: 8px; } .logo .mark { height: 38px; } .logo .word { height: 15px; } .stats p { font-size: 13px; } .stats .big { font-size: 28px; } .stats .inf { font-size: 40px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -425,7 +431,6 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
     <a href="#packages">Packages &amp; Pricing</a>
     <a href="#about">About Us</a>
   </div>
-  <button type="button" class="bag" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b hidden></b></button>
   <a href="https://calendly.com/desi2step/intro-call-with-desi2step" target="_blank" rel="noopener" class="btn solid">Schedule a Call</a>
   <details class="menu">
     <summary>Menu</summary>
@@ -436,6 +441,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
       <a href="https://calendly.com/desi2step/intro-call-with-desi2step" target="_blank" rel="noopener">Schedule a Call</a>
     </div>
   </details>
+  <button type="button" class="bag" aria-label="Cart, empty"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b hidden></b></button>
 </nav>
 <dialog class="cart" aria-labelledby="cart-title"></dialog>
 
@@ -909,7 +915,7 @@ const CART = (() => {
   const save = next => { keys = next; try { localStorage.setItem('d2s-cart', JSON.stringify(keys)); } catch {} draw(); cart.changed(); };
   const draw = () => {
     const n = keys.length, b = bag.querySelector('b');
-    bag.classList.toggle('has', n > 0); bag.setAttribute('aria-label', n ? `Cart, ${n} ${n > 1 ? 'items' : 'item'}` : 'Cart, empty');
+    bag.setAttribute('aria-label', n ? `Cart, ${n} ${n > 1 ? 'items' : 'item'}` : 'Cart, empty');
     b.hidden = !n; b.textContent = n;
     box.innerHTML = `<header><h2 id="cart-title" tabindex="-1">Your cart</h2><button type="button" data-close aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></header>` + (n
       ? `<ul>${items().map(i => `<li><img src="media/shop/${i.slug}.jpg" alt=""><a href="#dance-${i.slug}" data-close>${esc(i.title)}</a><b>$${i.price}</b><span>${i.version}</span><button type="button" data-drop="${i.key}" aria-label="Remove ${esc(i.title)}, ${i.version}">Remove</button></li>`).join('')}</ul>
@@ -932,7 +938,13 @@ let showDance;
   const GROUP = { F: 'Traditional First Dance', U: "Upbeat Couple's Dance", B: 'Bridesmaids', M: 'Groomsmen', G: 'Group (Co-Ed)', Y: 'Family', A: 'Aunties', N: 'Uncles', S: 'Mother Son', D: 'Father Daughter' };
   const LEVEL = { 1: 'Beginner', 2: 'Beginner-Intermediate', 3: 'Intermediate', 4: 'Advanced' };
   const OPT = { q: 'Quick Learner', f: 'Full Tutorial' };
-  const HOW = { q: 'Runthrough and walkthrough, count by count. Ideal if you have some dance experience, or to review alongside lessons.', f: 'A classroom-style, step-by-step breakdown. Built for beginners learning from scratch.' };
+  const HOW = { q: 'The runthrough and walkthrough videos. Best if you have some dance experience, or to review alongside lessons.', f: 'Adds a classroom-style, step-by-step tutorial video. Best for beginners learning from scratch.' };
+  // What each option includes. The full tutorial is the quick learner plus the step-by-step tutorial video.
+  // Dances sold only as a full tutorial have no walkthrough video. These ones do have a runthrough.
+  const RUN = ['levitating-x-morni-banke', 'maa', 'mera-wala-dance-pepas', 'oh-my-darling-x-soulja-boy', 'pallo-latke', 'reminder-bhangra-mix', 'shava-shava'];
+  const YES = '<svg width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M3 9.5l5.5 5.5L19 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', NO = '<svg width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M5 9h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const gets = (t, o) => [(t.opts.includes('q') || RUN.includes(t.slug)) && 'Runthrough video of the whole dance', t.opts.includes('q') && 'Walkthrough video, count by count', 'The mix to practice and perform with', 'Possible feedback and tips from our choreographers'].filter(Boolean).map(x => `<li>${YES}<span>${x}</span></li>`).join('')
+    + (o === 'f' ? `<li class="full">${YES}<span>Step-by-step tutorial video<small>A classroom-style breakdown in small, easy to follow sections</small></span></li>` : t.opts.includes('f') ? `<li class="off">${NO}<span>No step-by-step tutorial video</span></li>` : '');
   const STILL = ['desi-boys', 'muqabla', 'raula-raula', 'this-is-what-falling-in-love-feels-like']; // picture only, no moving preview yet
   const START = innerWidth < 701 ? 8 : 12, $ = q => document.querySelector(q);
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1003,10 +1015,11 @@ let showDance;
     $('.product .wrap').innerHTML = `<a class="back" href="#tutorials"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M15 6H2M6.5 1.5L2 6l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All tutorials</a>
       <div class="dance"><div class="screen"></div>
       <div class="info"><h2>${esc(t.title)}</h2><div class="tags">${tags(t, 9)}</div><p class="lead">${esc(t.about || `${t.type} choreography.`)}</p>
-        <div class="pick">${t.opts.length > 1 ? `<label for="version">Tutorial type</label><div class="sel"><select id="version" aria-describedby="version-about">${[...t.opts].map(o => `<option value="${o}">${OPT[o]}, $${PRICE[o]}</option>`).join('')}</select><svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M2 2l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : `<div class="only">${OPT[t.opts]}, $${PRICE[t.opts]}</div>`}<p id="version-about" aria-live="polite"></p></div>
+        <div class="pick"><div class="kind">${t.opts.length > 1 ? '<label for="version">Tutorial type</label>' : 'Tutorial type'}<button type="button" aria-label="What is the difference between the tutorial types?" aria-expanded="false" aria-controls="tip"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9.5v4.5M10 6.2v.1"/></svg></button></div>
+          <div class="tip" id="tip" hidden>${['q', 'f'].map(o => `<div><strong><span>${OPT[o]}</span><span>$${PRICE[o]}</span></strong><p>${HOW[o]}</p></div>`).join('')}</div>
+          ${t.opts.length > 1 ? `<div class="sel"><select id="version" aria-describedby="version-about">${[...t.opts].map(o => `<option value="${o}">${OPT[o]}, $${PRICE[o]}</option>`).join('')}</select><svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M2 2l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : `<div class="only">${OPT[t.opts]}, $${PRICE[t.opts]}</div>`}<ul class="gets" id="version-about" aria-label="What you get"></ul></div>
         <button type="button" class="btn solid"></button>
-        <p class="own">Want modifications? Email <a href="mailto:desi2step@gmail.com?subject=${encodeURIComponent('Modifications to ' + t.title)}">desi2step@gmail.com</a></p></div>
-      <div class="gets"><h3>What you'll get</h3><ul><li>The routine explained in smaller, easy to follow sections</li><li>Precise counting of each section and the entire choreography</li><li>The mix to practice and perform with</li><li>Possibility for feedback and tips from our choreographers</li></ul></div></div>
+        <p class="own">Want modifications? Email <a href="mailto:desi2step@gmail.com?subject=${encodeURIComponent('Modifications to ' + t.title)}">desi2step@gmail.com</a></p></div></div>
       ${also.length ? `<div class="also"><h3>You might also like</h3><ul class="tuts">${also.map(card).join('')}</ul></div>` : ''}`;
     // Each option has its own sneak peek. Without a quick learner one, the full tutorial's is shown and labelled as such.
     const box = $('.product .screen'); let peek = null;
@@ -1017,12 +1030,17 @@ let showDance;
       box.innerHTML = `${STILL.includes(t.slug) || CALM ? `<img src="media/shop/${t.slug}.jpg" alt="${esc(t.title)} choreography">` : `<video src="media/shop/${t.slug}.mp4" poster="media/shop/${t.slug}.jpg" muted loop autoplay playsinline aria-label="${esc(t.title)} preview, no sound"></video>`}`;
       if (id) addVideo(box, id, `${OPT[own ? 'q' : 'f'].replace(/ ./, c => c.toLowerCase())} sneak peek`, playing);
     };
-    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').textContent = HOW[o]; 
+    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').innerHTML = gets(t, o); 
       const b = $('.dance .btn'), key = t.slug + ':' + o, sync = () => b.textContent = CART.has(key) ? 'In your cart, view cart' : `Add to cart, $${PRICE[o]}`;
       sync(); CART.changed = () => b.isConnected && sync(); b.onclick = () => { CART.add(key); CART.open(); };
     };
+    const info = $('.kind button'), tip = $('.tip');
+    info.onclick = () => { tip.hidden = !tip.hidden; info.setAttribute('aria-expanded', !tip.hidden); };
     $('.pick').onchange = buy; buy(); wire($('.also') || document.createElement('i'));
   };
+  // Tapping anywhere else, or Escape, closes the tutorial type explanation
+  const shut = e => { const tip = $('.tip'); if (tip && !tip.hidden && (e.key ? e.key === 'Escape' : !e.target.closest('.tip, .kind button'))) { tip.hidden = true; $('.kind button').setAttribute('aria-expanded', false); } };
+  document.addEventListener('click', shut); document.addEventListener('keydown', e => e.key === 'Escape' && shut(e));
   draw();
 }
 {
