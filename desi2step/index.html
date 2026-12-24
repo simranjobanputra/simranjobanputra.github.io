@@ -250,7 +250,7 @@ body[data-page="tutorials"] .shop, body[data-page="packages"] .pricing, body[dat
 .tags span { padding: 4px 11px; border-radius: 64px; background: #F6D3CF; color: var(--maroon); font-weight: 500; font-size: 14px; line-height: 1.35; } .tags .lv { background: var(--maroon); color: #fff; }
 .foot-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 12px; } .foot-row .tags { margin: 0; } .foot-row b { flex: none; font-weight: 600; font-size: 16px; color: var(--deep); }
 .more { display: flex; justify-content: center; margin-top: 44px; }
-.btn, .play, .bag { cursor: pointer; font-family: inherit; }
+.btn, .play, .bag { cursor: pointer; font-family: inherit; } .play { border: 0; }
 [hidden] { display: none !important; }
 
 /* ── One dance: #dance-<slug> ── */
@@ -271,11 +271,17 @@ body[data-page="tutorials"] .shop, body[data-page="packages"] .pricing, body[dat
 .pick select { width: 100%; min-height: 58px; padding: 8px 52px 8px 20px; border: 2px solid var(--deep); border-radius: 16px; background: var(--peach); color: var(--ink); font: 600 18px var(--body); appearance: none; cursor: pointer; }
 .pick p { margin-top: 10px; font-size: 17px; line-height: 1.45; color: var(--ink); } .pick .tip p { margin-top: 4px; color: #fff; }
 .dance .btn.solid { width: 100%; min-height: 58px; font-size: 19px; }
-.also h3 { font: 900 30px/1 var(--display); text-transform: uppercase; color: var(--deep); }
-.gets { list-style: none; margin: 14px 0 22px; padding: 0; }
-.gets li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 9px 0; line-height: 1.4; }
-.gets svg { margin-top: 3px; color: var(--deep); } .gets .full { font-weight: 600; } .gets .full small { display: block; font-size: 16px; font-weight: 400; }
-.gets .off { font-weight: 400; color: var(--gray); } .gets .off svg { color: var(--gray); }
+.gets h3, .also h3 { font: 900 30px/1 var(--display); text-transform: uppercase; color: var(--deep); }
+.gets h3 + p { margin-top: 8px; font-size: 18px; }
+.gets ul { list-style: none; margin-top: 10px; } .gets li { padding: 12px 0; border-bottom: 1px solid rgba(102,57,62,.22); line-height: 1.4; }
+.gets b { font-weight: 600; }
+
+/* ── Hear the mix ── */
+.mix { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 18px; }
+.mix button, .mix a b { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--deep); color: #fff; cursor: pointer; }
+.mix button:hover, .mix a:hover b { background: var(--maroon); }
+.mix > span, .mix a { font-weight: 600; white-space: nowrap; } .mix a { display: flex; align-items: center; gap: 14px; color: var(--deep); text-decoration: none; } .mix a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mix input { flex: 1; min-width: 0; height: 24px; accent-color: var(--deep); cursor: pointer; } .mix time { min-width: 2.4em; text-align: right; font-variant-numeric: tabular-nums; }
 .own { margin-top: 24px; } .own a { font-weight: 600; color: var(--deep); text-underline-offset: 4px; }
 .also { margin-top: clamp(64px, 8vw, 100px); } .also h3 { font-size: clamp(32px, 3.4vw, 44px); margin-bottom: 24px; }
 
@@ -886,14 +892,100 @@ wheres-the-party-tonight|h0RFyRXH2Y4|A party song from Kabhi Alvida Naa Kehna.
 white-brown-black|Y5rcDEca_WQ|A Punjabi song by Karan Aujla.
 you-are-my-soniya|BYnkaJmmzDI|One of the most popular couple's dances.
 `.trim().split('\n').forEach(l => { const [slug, yt, about, ytq] = l.split('|'); Object.assign(TUTORIALS.find(t => t.slug === slug), { yt, about, ytq }); });
+/* The mix for each dance. One per line: product slug | Dropbox file. Kala Chashma is missing: its page on desi2step.co links the Reminder mix. */
+String.raw`
+akhiyaan-gulaab|dqynq3k3f9bwr89qonnof/Akhiyaan-Gulaab.wav?rlkey=7iurz0dpizw4joz6bp2bjfvi3
+anjaana-anjaani|q6ael7nogcx0udbf67lj1/Anjaana-Anjaani.wav?rlkey=u09bo336h1qirigivb54hhr6c
+at-last|wd0xpgs7zoxhbcwgez4fa/At-Last.mp3?rlkey=k482c8rjn8hfs07cblt7hq7jo
+azhagiye|7qlhp4qycrwwmccqbqr4p/Azhagiye.mp3?rlkey=hg95quzoiv6rwjpjcnty7waz8
+bhool-bhulaiya|s0bhz6cyrrlzpebqmj79l/Bhool-Bhulaiya.wav?rlkey=uijuoiodbe4ujlt3z40ii79sa
+boyfriend|jbb3jw46u3slzyzexv0rk/Boyfriend.m4a?rlkey=gjaakcj1xth85cafz0qbw98sr
+butterflies|0jd5ah3mon60b65xrzf8l/Butterflies?rlkey=e2553bwmwklpmrrj3udt549rt
+cant-help-falling-in-love|honk56wbmxoneyd78nxuv/Cant-Help-Falling-In-Love.mp3?rlkey=gvlz1eev1kk6zg9e9owoazdch
+chaiya-chaiya|5bmfw2a8tj8ukpgltvr3y/Chaiya-Chaiya-Runthrough.mp3?rlkey=t4ylt7hq3xuyz5y39uvgdrvqp
+chura-ke-dil-mera-2-0|ha0kxmhpt75xneusehq9z/Chura-Ke-Dil-Mera_-Runthrough.mp3?rlkey=eu9myl9cbc1d3a96yx9gilwol
+dandelions|pe8jtq3a8v5721u0nh8md/Dandelions.mp3?rlkey=2k7ev5wmedxzrfeycp74cizvg
+desi-boys|ura88pi448r0ezq14r6vt/Desi-Boys.mp3?rlkey=e3gw5qoo8skbrovxqkspn40ki
+desi-girl-group-version|2bq2b0izow75zkdiv07mp/Desi-Girl-group.wav?rlkey=x8fg04jn54ryhmfo28si9d06z
+desi-girl-partners-edition|ej07sn89rdeme11wwtbov/Desi-Girl-Couple-s-Version.mp3?rlkey=pbqfgxwkiho9qe3delqwbu46a
+dhating-naach|h3z0kvdh3q67bwnh37s99/Dhating-Naach.wav?rlkey=hwgm3febx90ylo5aveumo4l76
+dilbar|xbpugkbwihkkr2uxrbkkf/Dilbar.wav?rlkey=dyohbq7xv7b5edqyg4f11ba1s
+duniya|gdfx3d9h28mgkyharzpdy/Duniya.mp3?rlkey=vidhnf1eh3wbxcj5jm4c860gj
+fireball|qqfhstkt6k63gal36mbm8/Fireball.wav?rlkey=gvyufz4jqneevhx0a5jukvzkl
+for-aisha|qe2son3t8qae6alsrxzsz/For-Aisha.wav?rlkey=jvbya6tjtvw4whmlrcjzlo41g
+gallan-goodiyan|4g97neultzyc4xa2xi5nm/Gallan-Goodiyan.wav?rlkey=s03wwtwrgxb33lhnilt8btnjl
+ghagra|lisztudkt0rqcwb37l0wx/Ghagra.wav?rlkey=5k9bwtbj58epzv7zdbtxv4wor
+golden-hour|3pl1saiu9fko1ayba7gip/Golden-Hour.mp3?rlkey=2u82cjizle1a7cn1mj5l1x4sa
+hayyoda-x-chaleya|9hrqupwc7tnd8aqu04yrb/Hayyoda-x-Chaleya.m4a?rlkey=rll0jwsy95h97nnl31g4s7vhu
+higher-lover|wvx7y7nv5xujm27gmk2z0/Higher-Love.m4a?rlkey=78sufe3q38hdx163hp9604pvv
+husnn-hai-suhanna|19jkk1g801jf9ztdklqu9/Husnn-Hai-Suhanna_-Runthrough.mp3?rlkey=73feu15ivevgwd1ourd0l5y2s
+isnt-she-lovely|6dhlg0dz4xt09nna5es31/Isn-t-She-Lovely.mp3?rlkey=8920otabp75cu4at9a5fb6rj6
+its-the-time-to-disco|rsvpukme888eh10y4jbnd/It-s-The-Time-To-Disco.mp3?rlkey=0hybx147lavbat2jj6uq46uxe
+jalebi-baby|5pysuqayhy92s9qzquu6j/Jalebi-Baby_-Runthrough.mp3?rlkey=ikmz9sgxnf33q8oov60vjwly4
+jamal-kuddu|zcx6bdc3yhrd9h5km9s2r/Jamal-Kuddu.wav?rlkey=0ht1woeylnjw1iiyc25zbxtyu
+jeet|3s43zl4t5h6mr8cj5io6x/Jeet.wav?rlkey=pwm4aqzo4xjiqj68v4uj2mhbm
+kesariya|8tuwbzoy91q71vmikn65w/Kesariya.wav?rlkey=krktluzx12c96kkl04flmfads
+khwab-dekhe-x-expresso|0jzff7avx96ntdi0i5kie/Khwab-Dekhe-x-Espresso.wav?rlkey=2yupbe53w62zppnveejeugvjv
+kisi-disco-mein-jaaye|2dp1jwi9votk5039tg1at/Kisi-Disco-Mein-Jaaye.wav?rlkey=ai65m6uv9g92yiywxswafxwa1
+kutty-pathas|xtmob2sfjaoiribzichtj/Kutty-Pathas.mp3?rlkey=fqcozzzjqqph72ojm793zdu9m
+laal-ghagra|o3st3up8zmtbwlgrl0031/Laal-Ghagra.mp3?rlkey=vv546wp0lbv6dhjtnb51x8z5w
+levitating-x-morni-banke|rc94w7gdlwblvj5sfn6kt/Levitating-x-Morni-Banke.mp3?rlkey=nvitinbt17jo61le54zn3irf9
+london-thumakada-x-do-you-remember|t47ejka7aqpljmmfehorz/London-Thumkada-x-Do-You-Remember.wav?rlkey=w14zi2xra246geg2h3kzgso66
+london-thumakda|j8c8s34la1ruonmkcti77/London-Thumakada.mp3?rlkey=kr39zf9428spjy2s7mv7ws6rt
+lover|x762w5iq01r5n16h7uire/Lover.mp3?rlkey=8nyawj6jw1iqgs6u41gnaaas8
+lover-diljeet-dostani|hseijp351yp9fxzc1n910/Lover-Diljeet-Dostani.wav?rlkey=xrqrofpk5r8ypplodhhxoye5f
+lover-x-california-girls|gnj1lex6zoxh4tfn9qae4/Lover-X-California-Girls.mp3?rlkey=ae3ecip12isocfylnyjfifllz
+maa|tpf4ujqyj7o7dubclh7dh/Maa-Mix.mp3?rlkey=y5507qrbyq3fcpakboslm6h91
+maahi-ve|4xpkqc2onw2ushz0dp3j8/Maahi-Ve.mp3?rlkey=t25kms7vvwir1ham2olnla0mj
+maahi-ve-x-levitating|d7sm38ia9rljv2ar621gh/maahi-ve-x-levitating_v2.wav?rlkey=dr0oystms3e4s7aev9ko2m0j7
+maan-meri-jaan-afterlife|x0j1nktqf2hilw8zj6crh/Maan-Meri-Jaan-2.0.mp3?rlkey=ai8v74m7hcz0tt97vkg08xtuk
+maine-tujhko-dheka|ycn26cx9znmwbi34ao526/Maine-Tujhko-Dekha_-Runthrough.mp3?rlkey=uszsnxla1mvu093ottmu2328h
+mast-qalandar|jdlrdcpu3gk0ugd7gk2f6/Mast-Qalandar.wav?rlkey=7813eloljdr0x92jfmbth4ck2
+mera-wala-dance-pepas|5lhozlogf6wjb1w6pq9q8/Mera-Wala-Dance-x-Pepas.mp3?rlkey=isxkfr9v7dhk7fbheiml4nb6t
+mia-bhangra-remix|yfolth6vx1dapscuo2z1c/Mia-Bhangra-Mix.mp3?rlkey=dydglhucrfq3n85yetbj7q2mu
+mujhse-shaadi-karogi|rfa1pr394u08phan8b04l/Mujhse-Shaadi-Karogi_-Runthrough.mp3?rlkey=18yifqegvci8njyemgp8zwqrz
+mujhse-shaadi-karogi-group-version|rfa1pr394u08phan8b04l/Mujhse-Shaadi-Karogi_-Runthrough.mp3?rlkey=18yifqegvci8njyemgp8zwqrz
+muqabla|ghg33mjiuf38gkqavjdyj/Muqabla.wav?rlkey=tpg1iueohomihn4vkmax2jkas
+ni-nachele-x-baare-bazaar|jgpb3u64apeuzfcob27br/Ni-Nachele-Mix.mp3?rlkey=6edzohw4aq84uo4kuu2u0voxk
+oh-my-darling-x-soulja-boy|86hl4kk5nq5oxtfa7tl87/Oh-My-Darling-x-Soulja-Boy.mp3?rlkey=1shtuv09u6iy5xz5zhcq6ib2u
+paint-the-town-red-x-amplifier|5ngfoe7z4hvz0d6xps64b/Paint-The-Town-Red-x-Amplifier.wav?rlkey=wg1dfjj472ymaqo4h2lv0qavl
+palat|pgvp3adsy4qvs5tsx5zao/Palat.wav?rlkey=16993co8f526q82ux88fm4lva
+pallo-latke|2vmk5i3nfsvskkdcszzsd/Pallo-Latke.mp3?rlkey=44mqmjgxcfosqatkx2s8s2pre
+prada|lk386nsc20jlsow3ftmo8/Prada.m4a?rlkey=rrh7dig50k4i5tox4lit1cyul
+rasputin|t4qczgwjs9javg12ls3b3/Rasputin-Mix.mp3?rlkey=asgjg00851rdij19lxu922ml4
+raula-raula|v60ylxcy80u8og77rhx1z/Raula-Raula.wav?rlkey=0yg7ioww5vrqt2ept71mz7ztf
+reminder-bhangra-mix|pb7hf323aczzodr9jgtn5/Vgo-x-Reminder-Mix.mp3?rlkey=o9hq2wijmrt3mxpkwhdn5qdtg
+sadi-gali|c3knaqixts1wbrirrxaok/Sadi-Galli.mp3?rlkey=l534ezcbm6noyjhhyooh1ktfm
+senorita|5y6j0qoqvj20p9vd1ciik/Senorita.mp3?rlkey=9v71il806w51mne7cu02kjfrv
+sha-la-la|fy2jszy7dw9mzknkjttfd/Sha-La-La_-Runthrough.mp3?rlkey=c8kq6k5clsv1fmh193rm6bpzv
+shava-shava|n3cjklx8c7uffdgd6yeua/Shava-Shava.mp3?rlkey=1vnaufrfqig8wra2hzq819f59
+sheila-x-not-like-us|3pnyj5bicli2cy2upxqy1/Sheila-x-Not-Like-Us.wav?rlkey=j64vjqw0ztecys9crz2qtsfe6
+sicko-mode|beymkq0d2ypi0taczkb1n/Sicko-Mode.mp3?rlkey=om1ysime1lxusqs8scy6z8eyg
+sooraj-dooba-hai|wwee9wyyao6w8ie7k0ttf/Sooraj-Dooba-Hai.wav?rlkey=dok9n6upw9b0rlzm41oy6ko3i
+subha-hone-na-de|evcod6kdz2wrqfst7lf8m/Subha-Hone-Na-De.wav?rlkey=zjhx4c1uqx6d57gifs1cbvd7v
+superstition|5iek0dtv8m1x5gsyqx30r/Superstition.m4a?rlkey=wpq6boq9k9ih5caewxa9wwura
+taki-taki-x-illegal-weapon|cxpl33agdwgwx9wemjgqj/Taki-Taki-x-Illegal-Weapon.m4a?rlkey=ecyg1eqjoh84tmwqlox6gg1ku
+the-punjabban|729jjsbzl10amciqzt9ay/The-Punjabban.wav?rlkey=inzaw764nrxqsxhttwmoiyzjo
+this-is-what-falling-in-love-feels-like|jnz3xraeis2egk52yf61y/This-Is-What-Falling-In-Love-Feels-Like.mp3?rlkey=zxhdqv31cybywxfd6fvw661fk
+tu-meri|4fhlktn3pxnxioe4mhsy1/Tu-Meri.wav?rlkey=92slgiunw80oza6g7ko2qfp6m
+tumhe-jo-maine-dekha|1q4hccpsm297b7b1nygqw/Tumhe-Jo-Maine-Dekha.wav?rlkey=91q2dq4trumgd1ngc2un4i5ec
+tumse-milke-dil-ka|y3bj2ubisedml1tu11kte/Tumse-Milke-Dil-Ka.wav?rlkey=psaw7c0jryicr50b5xhgpof6q
+tumse-milke-x-one-dance|3h1qkftb9rg9zad3md3eq/Tumse-Milke-x-Drake.mp3?rlkey=qbmns90n3g9xlze8c94psyv37
+what-jhumka|1r2ti5c3p0p81rydf4sut/What-Jhumka-Runthrough.mp3?rlkey=bnrz5pooqa3tritsjy8rdam05
+what-makes-you-beautiful|ohbh7pfc6c3kzofxmbfcg/What-Makes-You-Beautiful.m4a?rlkey=2kduisgwhwt5ofm26mbhzb6td
+wheres-the-party-tonight|zbdpzl35n1ybv3i6ke6bv/Where-s-The-Party-Tonight-Kid-s-Version.mp3?rlkey=gmif2l72et0aeinp3vvc5qsfk
+white-brown-black|jkurqkdg968bxof1k8u9k/White-Brown-Black.mp3?rlkey=6tcmuz8azq2ldqf3uvm40pf38
+you-are-my-soniya|ytnosx23ewfvnoq0klvcg/You-Are-My-Soniya_-Runthrough.mp3?rlkey=5sz34ibtw4ct92cca9lyr68vh
+`.trim().split('\n').forEach(l => { const [slug, file] = l.split('|'); TUTORIALS.find(t => t.slug === slug).mix = `https://www.dropbox.com/scl/fi/${file}&raw=1`; });
 const PLAY = '<b><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="currentColor"/></svg></b>';
 // YouTube plays inside our own site and the GitHub test site. Anywhere else the button opens YouTube.
 const LIVE = /(^|\.)(desi2step\.[a-z]+|sjkdesignstudio\.com|github\.io)$/.test(location.hostname);
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Adds a play button for a YouTube video to a .screen box
+let mix; // the dance mix that is loaded, so only one thing plays at a time
 const addVideo = (box, id, label, playNow) => {
   box.insertAdjacentHTML('beforeend', LIVE ? `<button type="button" class="play">${PLAY}${label}</button>` : `<a class="play" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${PLAY}${label}</a>`);
-  if (LIVE) box.querySelector('.play').onclick = () => { box.classList.add('on'); box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${label}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
+  if (LIVE) box.querySelector('.play').onclick = () => { mix?.pause(); box.classList.add('on'); box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${label}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
   if (LIVE && playNow) box.querySelector('.play').click();
 };
 // Cart. Each item is "product slug:option" and stays in this browser until it is removed.
@@ -942,9 +1034,14 @@ let showDance;
   // What each option includes. The full tutorial is the quick learner plus the step-by-step tutorial video.
   // Dances sold only as a full tutorial have no walkthrough video. These ones do have a runthrough.
   const RUN = ['levitating-x-morni-banke', 'maa', 'mera-wala-dance-pepas', 'oh-my-darling-x-soulja-boy', 'pallo-latke', 'reminder-bhangra-mix', 'shava-shava'];
-  const YES = '<svg width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M3 9.5l5.5 5.5L19 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', NO = '<svg width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M5 9h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-  const gets = (t, o) => [(t.opts.includes('q') || RUN.includes(t.slug)) && 'Runthrough video of the whole dance', t.opts.includes('q') && 'Walkthrough video, count by count', 'The mix to practice and perform with', 'Possible feedback and tips from our choreographers'].filter(Boolean).map(x => `<li>${YES}<span>${x}</span></li>`).join('')
-    + (o === 'f' ? `<li class="full">${YES}<span>Step-by-step tutorial video<small>A classroom-style breakdown in small, easy to follow sections</small></span></li>` : t.opts.includes('f') ? `<li class="off">${NO}<span>No step-by-step tutorial video</span></li>` : '');
+  const gets = (t, o) => [
+    o === 'f' && '<b>Step-by-step tutorial video</b>, a classroom-style breakdown in small, easy to follow sections',
+    (t.opts.includes('q') || RUN.includes(t.slug)) && 'Runthrough video of the whole dance',
+    t.opts.includes('q') && 'Walkthrough video, count by count',
+    'The mix to practice and perform with',
+    'Possible feedback and tips from our choreographers',
+    o === 'q' && t.opts.includes('f') && '<b>Not included:</b> the step-by-step tutorial video',
+  ].filter(Boolean).map(x => `<li>${x}</li>`).join('');
   const STILL = ['desi-boys', 'muqabla', 'raula-raula', 'this-is-what-falling-in-love-feels-like']; // picture only, no moving preview yet
   const START = innerWidth < 701 ? 8 : 12, $ = q => document.querySelector(q);
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1009,17 +1106,35 @@ let showDance;
   $('#clear').addEventListener('click', () => { groups.forEach(f => press(f, '')); draw(); $('#filter').focus(); });
   $('.more button').addEventListener('click', () => { const n = cells.filter(c => !c.hidden).length; all = true; draw(); cells.filter(c => !c.hidden)[n]?.querySelector('a').focus({ preventScroll: true }); });
   // One dance: clip, options, price and the add to cart button
+  const ICON = { play: '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z" fill="currentColor"/></svg>', pause: '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1h4v16H2zM10 1h4v16h-4z" fill="currentColor"/></svg>' };
+  const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  // The mix player under the video. Preview links can't play files from Dropbox, so there it opens in a new tab.
+  const addMix = (box, t, stopVideo) => {
+    if (!LIVE) { box.innerHTML = `<a href="${t.mix}" target="_blank" rel="noopener"><b>${ICON.play}</b>Hear the mix</a>`; return; }
+    box.innerHTML = `<button type="button"></button><span>Hear the mix</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Position in the mix" disabled><time></time>`;
+    const [b, label, bar, clock] = box.children, a = mix = new Audio(); a.preload = 'none'; a.src = t.mix;
+    const show = () => { b.innerHTML = a.paused ? ICON.play : ICON.pause; b.setAttribute('aria-label', a.paused ? 'Play the mix' : 'Pause the mix'); };
+    b.onclick = () => { if (!a.paused) return a.pause(); stopVideo(); label.textContent = a.readyState ? 'Hear the mix' : 'Loading'; a.play().catch(() => {}); };
+    a.onplay = a.onpause = show; a.onplaying = () => label.textContent = 'Hear the mix';
+    a.onloadedmetadata = () => { bar.max = a.duration; bar.disabled = false; clock.textContent = time(a.duration); };
+    a.ontimeupdate = () => { if (!a.duration) return; bar.value = a.currentTime; clock.textContent = time(a.currentTime); bar.setAttribute('aria-valuetext', `${time(a.currentTime)} of ${time(a.duration)}`); };
+    a.onended = () => { a.currentTime = 0; };
+    a.onerror = () => { a.pause(); label.textContent = 'The mix can’t play right now'; show(); };
+    bar.oninput = () => a.currentTime = bar.value;
+    show();
+  };
   showDance = t => {
     const main = t.groups[0], more = TUTORIALS.filter(o => o !== t && o.groups.includes(main)), at = more.findIndex(o => o.slug > t.slug);
     const also = [...more.slice(Math.max(at, 0)), ...more].filter((o, i, a) => a.indexOf(o) === i).slice(0, 3);
     $('.product .wrap').innerHTML = `<a class="back" href="#tutorials"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M15 6H2M6.5 1.5L2 6l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All tutorials</a>
-      <div class="dance"><div class="screen"></div>
+      <div class="dance"><div><div class="screen"></div>${t.mix ? '<div class="mix"></div>' : ''}</div>
       <div class="info"><h2>${esc(t.title)}</h2><div class="tags">${tags(t, 9)}</div><p class="lead">${esc(t.about || `${t.type} choreography.`)}</p>
         <div class="pick"><div class="kind">${t.opts.length > 1 ? '<label for="version">Tutorial type</label>' : 'Tutorial type'}<button type="button" aria-label="What is the difference between the tutorial types?" aria-expanded="false" aria-controls="tip"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9.5v4.5M10 6.2v.1"/></svg></button></div>
           <div class="tip" id="tip" hidden>${['q', 'f'].map(o => `<div><strong><span>${OPT[o]}</span><span>$${PRICE[o]}</span></strong><p>${HOW[o]}</p></div>`).join('')}</div>
-          ${t.opts.length > 1 ? `<div class="sel"><select id="version" aria-describedby="version-about">${[...t.opts].map(o => `<option value="${o}">${OPT[o]}, $${PRICE[o]}</option>`).join('')}</select><svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M2 2l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : `<div class="only">${OPT[t.opts]}, $${PRICE[t.opts]}</div>`}<ul class="gets" id="version-about" aria-label="What you get"></ul></div>
+          ${t.opts.length > 1 ? `<div class="sel"><select id="version" aria-describedby="version-about">${[...t.opts].map(o => `<option value="${o}">${OPT[o]}, $${PRICE[o]}</option>`).join('')}</select><svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M2 2l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : `<div class="only">${OPT[t.opts]}, $${PRICE[t.opts]}</div>`}</div>
         <button type="button" class="btn solid"></button>
-        <p class="own">Want modifications? Email <a href="mailto:desi2step@gmail.com?subject=${encodeURIComponent('Modifications to ' + t.title)}">desi2step@gmail.com</a></p></div></div>
+        <p class="own">Want modifications? Email <a href="mailto:desi2step@gmail.com?subject=${encodeURIComponent('Modifications to ' + t.title)}">desi2step@gmail.com</a></p></div>
+      <div class="gets"><h3>What you'll get</h3><p id="version-about" role="status"></p><ul></ul></div></div>
       ${also.length ? `<div class="also"><h3>You might also like</h3><ul class="tuts">${also.map(card).join('')}</ul></div>` : ''}`;
     // Each option has its own sneak peek. Without a quick learner one, the full tutorial's is shown and labelled as such.
     const box = $('.product .screen'); let peek = null;
@@ -1030,13 +1145,14 @@ let showDance;
       box.innerHTML = `${STILL.includes(t.slug) || CALM ? `<img src="media/shop/${t.slug}.jpg" alt="${esc(t.title)} choreography">` : `<video src="media/shop/${t.slug}.mp4" poster="media/shop/${t.slug}.jpg" muted loop autoplay playsinline aria-label="${esc(t.title)} preview, no sound"></video>`}`;
       if (id) addVideo(box, id, `${OPT[own ? 'q' : 'f'].replace(/ ./, c => c.toLowerCase())} sneak peek`, playing);
     };
-    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').innerHTML = gets(t, o); 
+    const buy = () => { const o = $('#version')?.value || t.opts; setPeek(o); $('#version-about').textContent = `With the ${OPT[o]}`; $('.gets ul').innerHTML = gets(t, o); 
       const b = $('.dance .btn'), key = t.slug + ':' + o, sync = () => b.textContent = CART.has(key) ? 'In your cart, view cart' : `Add to cart, $${PRICE[o]}`;
       sync(); CART.changed = () => b.isConnected && sync(); b.onclick = () => { CART.add(key); CART.open(); };
     };
     const info = $('.kind button'), tip = $('.tip');
     info.onclick = () => { tip.hidden = !tip.hidden; info.setAttribute('aria-expanded', !tip.hidden); };
-    $('.pick').onchange = buy; buy(); wire($('.also') || document.createElement('i'));
+    $('.pick').onchange = buy; buy();
+    if (t.mix) addMix($('.mix'), t, () => { if (box.classList.contains('on')) { box.classList.remove('on'); peek = null; buy(); } }); wire($('.also') || document.createElement('i'));
   };
   // Tapping anywhere else, or Escape, closes the tutorial type explanation
   const shut = e => { const tip = $('.tip'); if (tip && !tip.hidden && (e.key ? e.key === 'Escape' : !e.target.closest('.tip, .kind button'))) { tip.hidden = true; $('.kind button').setAttribute('aria-expanded', false); } };
@@ -1110,6 +1226,7 @@ let showDance;
     document.querySelectorAll('.links a').forEach(a => page && a.hash === '#' + (dance ? 'tutorials' : page) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (view === was) return;
     last = view;
+    mix?.pause(); mix = null;
     if (dance) showDance(dance); else $('.product .wrap').textContent = '';
     root.style.scrollBehavior = 'auto';
     const to = !page && id && document.getElementById(id);
