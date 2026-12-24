@@ -559,7 +559,7 @@ footer .logo { color: #fff; } footer .logo .mark { height: 84px; } footer .logo 
         <input id="find" type="search" placeholder="Search songs" aria-label="Search songs" autocomplete="off">
         <button type="button" id="filter" aria-expanded="false" aria-controls="filters"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 2h16M4 7h10M7 12h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Filters</span></button>
       </div>
-      <div class="fl" id="filters" hidden><span>Group</span><div class="filters" id="by-group" role="group" aria-label="Group"></div><span>Level</span><div class="filters" id="by-level" role="group" aria-label="Level"></div></div>
+      <div class="fl" id="filters" hidden><span>Level</span><div class="filters" id="by-level" role="group" aria-label="Level"></div><span>Group</span><div class="filters" id="by-group" role="group" aria-label="Group"></div></div>
       <div class="found"><div class="count" aria-live="polite"></div><button type="button" id="clear" hidden>Clear filters</button></div>
     </div>
     <ul class="tuts"></ul>
@@ -950,7 +950,7 @@ let showDance;
   const level = l => { if (!l) return ''; const a = LEVEL[l[0]].split('-')[0], b = LEVEL[l.at(-1)].split('-').at(-1); return a === b ? a : a + '-' + b; };
   const from = t => (t.opts.length > 1 ? 'From ' : '') + '$' + PRICE[t.opts[0]];
   const SHORT = { F: 'First Dance', U: "Upbeat Couple's" };
-  const tags = (t, max) => { const g = [...t.groups].map(c => max < 9 && SHORT[c] || GROUP[c]), rest = g.length - max; return g.slice(0, max).map(n => `<span>${n}</span>`).join('') + (rest > 0 ? `<span aria-label="and ${rest} more">+${rest}</span>` : '') + (t.level ? `<span class="lv" role="img" aria-label="${level(t.level)}">${max < 9 ? level(t.level).replace(/(Beg|Int|Adv)[a-z]+/g, '$1') : level(t.level)}</span>` : ''); };
+  const tags = (t, max) => { const g = [...t.groups].map(c => max < 9 && SHORT[c] || GROUP[c]), rest = g.length - max; return (t.level ? `<span class="lv" role="img" aria-label="${level(t.level)}">${max < 9 ? level(t.level).replace(/(Beg|Int|Adv)[a-z]+/g, '$1') : level(t.level)}</span>` : '') + g.slice(0, max).map(n => `<span>${n}</span>`).join('') + (rest > 0 ? `<span aria-label="and ${rest} more">+${rest}</span>` : ''); };
   const card = t => {
     const [, name, extra] = t.title.match(/^(.*?)(?: \((.*)\))?$/);
     return `<li><a href="#dance-${t.slug}" data-slug="${t.slug}" aria-label="${esc(t.title)}">
